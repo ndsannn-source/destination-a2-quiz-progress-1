@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiếng Anh Ms Tuyết - Global Success 7 (Units 1–12)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: Inter, Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f5f3ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, .brand-font {
+            font-family: 'Nunito', sans-serif;
+        }
+        .font-heading {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Corner Ribbon Badge */
+        .corner-ribbon {
+            position: fixed;
+            top: 24px;
+            right: -55px;
+            transform: rotate(45deg);
+            z-index: 60;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* 3D Flashcard Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Screen Shake Animation for Wrong Answer */
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-8px, -4px) rotate(-1deg); }
+            30% { transform: translate(8px, 4px) rotate(1deg); }
+            45% { transform: translate(-7px, 3px) rotate(-0.8deg); }
+            60% { transform: translate(7px, -3px) rotate(0.8deg); }
+            75% { transform: translate(-4px, 2px) rotate(-0.4deg); }
+            90% { transform: translate(4px, -2px) rotate(0.4deg); }
+        }
+        .shake-effect {
+            animation: screenShake 0.55s ease-in-out;
+        }
+
+        /* Match Game Card Animations */
+        @keyframes matchSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); background-color: #bbf7d0; border-color: #22c55e; }
+            100% { transform: scale(0.95); opacity: 0; pointer-events: none; }
+        }
+        .card-matched {
+            animation: matchSuccess 0.5s forwards;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body class="text-slate-800 select-none sm:select-auto">
+
+    <!-- WATERMARK CORNER BADGE: TIẾNG ANH MS TUYẾT -->
+    <div class="corner-ribbon pointer-events-none hidden lg:block">
+        <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white font-extrabold text-xs py-1.5 px-16 text-center tracking-wider shadow-lg border-y border-white/30">
+            Tiếng Anh Ms Tuyết
+        </div>
+    </div>
+
+    <!-- Floating Mobile Brand Tag -->
+    <div class="fixed top-4 right-2 z-30 lg:hidden pointer-events-none">
+        <div class="bg-emerald-600/95 backdrop-blur text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-md border border-white/40 flex items-center gap-1">
+            <i class="fa-solid fa-sparkles text-yellow-300"></i>
+            Tiếng Anh Ms Tuyết
+        </div>
+    </div>
+
+    <!-- Fullscreen Canvas for Correct & Wrong Fireworks -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Main Container -->
+    <main id="appContainer" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- Header Banner -->
+        <header class="bg-white/90 backdrop-blur-md rounded-2xl shadow-lg border border-indigo-100 p-4 sm:p-6 mb-5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center md:text-left">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 flex items-center justify-center text-white text-2xl shadow-md shrink-0">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-sparkles text-amber-500"></i> Global Success 7 • Units 1–12
+                    </div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-black bg-gradient-to-r from-indigo-700 via-blue-700 to-teal-600 bg-clip-text text-transparent">
+                        Tiếng Anh Ms Tuyết
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium">Luyện từ vựng chuẩn Anh-Anh (en-GB 1.00x) • Pháo hoa tương tác thông minh</p>
+                </div>
+            </div>
+
+            <!-- Score Dashboard -->
+            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-center md:justify-end">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-center min-w-[74px]">
+                    <div class="text-[11px] font-bold text-emerald-600 uppercase">Đúng</div>
+                    <div id="statCorrect" class="text-lg sm:text-xl font-black text-emerald-700">0</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2 text-center min-w-[74px]">
+                    <div class="text-[11px] font-bold text-rose-600 uppercase">Sai</div>
+                    <div id="statWrong" class="text-lg sm:text-xl font-black text-rose-700">0</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 text-center min-w-[74px]">
+                    <div class="text-[11px] font-bold text-amber-600 uppercase">Chuỗi 🔥</div>
+                    <div id="statStreak" class="text-lg sm:text-xl font-black text-amber-600">0</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Banner thương hiệu lớp học Tiếng Anh Ms. Tuyết -->
+        <div class="bg-gradient-to-r from-blue-500 via-indigo-600 to-sky-500 text-white rounded-3xl p-5 md:p-6 shadow-md mb-5 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 border border-blue-300">
+            <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+            <div class="space-y-1 text-center md:text-left z-10">
+                <div class="inline-flex items-center gap-1.5 bg-amber-400/90 text-indigo-950 font-black text-[11px] px-3 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-award"></i> TRUNG TÂM &amp; LỚP HỌC CHẤT LƯỢNG CAO
+                </div>
+                <h2 class="text-xl md:text-2xl font-black text-white font-heading">
+                    LỚP HỌC TIẾNG ANH MS. TUYẾT
+                </h2>
+                <p class="text-xs md:text-sm text-blue-100 font-medium">
+                    Chuyên đào tạo: <b>Tiếng Anh nền tảng 1-12</b>, Luyện thi Chuyển cấp, Ôn thi Đại Học &amp; Luyện thi chứng chỉ <b>VSTEP - TOEIC</b>.
+                </p>
+            </div>
+            <div class="flex items-center justify-center gap-2 shrink-0 z-10">
+                <div class="text-center px-3.5 py-2 bg-white/15 backdrop-blur-md rounded-2xl border border-white/20">
+                    <span class="block text-amber-300 font-black text-xs uppercase">CAM KẾT</span>
+                    <span class="text-xs font-semibold text-white">Vững kiến thức</span>
+                </div>
+                <div class="text-center px-3.5 py-2 bg-white/15 backdrop-blur-md rounded-2xl border border-white/20">
+                    <span class="block text-amber-300 font-black text-xs uppercase">MỤC TIÊU</span>
+                    <span class="text-xs font-semibold text-white">Điểm 9+ &amp; Đạt Target</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unit Filter Bar -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3 sm:p-4 mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                    <i class="fa-solid fa-layer-group text-indigo-500"></i> Chọn chủ đề bài học (Unit):
+                </span>
+                <span id="wordCountBadge" class="text-xs font-bold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full self-start sm:self-auto">
+                    Đang chọn: 262 từ vựng
+                </span>
+            </div>
+            <div id="unitSelector" class="flex flex-wrap gap-2"></div>
+        </section>
+
+        <!-- 5 Learning Mode Navigation Tabs -->
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-6" id="modeTabs">
+            <button type="button" onclick="switchMode('list')" data-mode="list" class="mode-btn active flex items-center justify-center gap-2 p-3 rounded-xl font-bold text-sm transition-all shadow-sm border">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Danh sách từ</span>
+            </button>
+            <button type="button" onclick="switchMode('flashcard')" data-mode="flashcard" class="mode-btn flex items-center justify-center gap-2 p-3 rounded-xl font-bold text-sm transition-all shadow-sm border">
+                <i class="fa-solid fa-clone"></i>
+                <span>Flashcard 3D</span>
+            </button>
+            <button type="button" onclick="switchMode('dictation')" data-mode="dictation" class="mode-btn flex items-center justify-center gap-2 p-3 rounded-xl font-bold text-sm transition-all shadow-sm border">
+                <i class="fa-solid fa-headphones"></i>
+                <span>Nghe &amp; Gõ từ</span>
+            </button>
+            <button type="button" onclick="switchMode('quiz')" data-mode="quiz" class="mode-btn flex items-center justify-center gap-2 p-3 rounded-xl font-bold text-sm transition-all shadow-sm border">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Trắc nghiệm 4 đáp án</span>
+            </button>
+            <button type="button" onclick="switchMode('match')" data-mode="match" class="mode-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-xl font-bold text-sm transition-all shadow-sm border">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <span>Ghép thẻ tốc độ</span>
+            </button>
+        </nav>
+
+        <!-- ==================== MODE 1: VOCABULARY LIST ==================== -->
+        <section id="view-list" class="mode-view">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row gap-3 justify-between items-center mb-5">
+                    <div class="relative w-full sm:w-96">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="searchInput" oninput="renderVocabList()" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-medium">
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 w-full sm:w-auto justify-center">
+                        <i class="fa-solid fa-volume-high text-indigo-600"></i>
+                        <span>Nhấn biểu tượng loa để nghe giọng Anh-Anh (1.00x)</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-extrabold w-16 text-center">Nghe</th>
+                                <th class="py-3.5 px-4 font-extrabold">Từ vựng (Word)</th>
+                                <th class="py-3.5 px-4 font-extrabold hidden sm:table-cell">Loại từ</th>
+                                <th class="py-3.5 px-4 font-extrabold">Phiên âm (IPA)</th>
+                                <th class="py-3.5 px-4 font-extrabold">Nghĩa tiếng Việt</th>
+                                <th class="py-3.5 px-4 font-extrabold hidden md:table-cell text-center">Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocabTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 2: 3D FLASHCARD ==================== -->
+        <section id="view-flashcard" class="mode-view hidden">
+            <div class="max-w-2xl mx-auto">
+                <div class="flex items-center justify-between mb-4 bg-white px-4 py-3 rounded-2xl shadow-sm border border-slate-200">
+                    <span id="fcCounter" class="text-sm font-extrabold text-indigo-700">Thẻ 1 / 262</span>
+                    <div class="flex items-center gap-2">
+                        <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-lg hover:bg-slate-200">
+                            <input type="checkbox" id="fcAutoAudio" checked class="rounded text-indigo-600">
+                            <span>Tự đọc khi lật</span>
+                        </label>
+                        <button type="button" onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-shuffle"></i> Trộn thẻ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3D Card Area -->
+                <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer mb-5" onclick="flipFlashcard()">
+                    <div id="fcInner" class="relative w-full h-full transform-style-3d">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-xl border-2 border-indigo-100 p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                            <span id="fcUnitBadge" class="absolute top-5 left-5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold">Unit 1</span>
+                            <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard();" title="Nghe phát âm chuẩn Anh-Anh" class="w-14 h-14 rounded-full bg-indigo-100 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center text-xl transition-all shadow-sm mb-4">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <h2 id="fcWord" class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">belong to</h2>
+                            <p id="fcIpa" class="text-lg sm:text-xl font-mono text-indigo-600 bg-indigo-50/70 px-4 py-1 rounded-xl">/bɪˈlɒŋ tə/</p>
+                            <p class="text-xs text-slate-400 font-medium mt-6 flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Nhấn vào thẻ (hoặc phím Space) để xem nghĩa
+                            </p>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 text-white rounded-3xl shadow-xl p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                            <span id="fcPosBadge" class="px-3.5 py-1 rounded-full bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider mb-4">(v)</span>
+                            <h3 id="fcMeaning" class="text-2xl sm:text-4xl font-black leading-snug mb-4">thuộc về</h3>
+                            <div class="bg-white/15 backdrop-blur-sm px-4 py-2 rounded-xl text-sm font-semibold">
+                                <span id="fcWordBack">belong to</span> • <span id="fcIpaBack" class="font-mono">/bɪˈlɒŋ tə/</span>
+                            </div>
+                            <p class="text-xs text-indigo-100 mt-6">Nhấn lại để quay về mặt trước</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons: Quay lại / Loa / Tiếp -->
+                <div class="flex items-center justify-center gap-4">
+                    <button type="button" onclick="prevFlashcard()" class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-extrabold shadow-md border border-slate-200 flex items-center justify-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button type="button" onclick="speakCurrentFlashcard()" title="Nghe phát âm" class="px-5 py-3.5 rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-extrabold shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button type="button" onclick="nextFlashcard()" class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-md flex items-center justify-center gap-2 transition active:scale-95">
+                        Tiếp <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 3: LISTEN & TYPE DICTATION ==================== -->
+        <section id="view-dictation" class="mode-view hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg border border-slate-200/90 p-5 sm:p-8">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold">
+                        <i class="fa-solid fa-keyboard mr-1"></i> Nghe &amp; Gõ chính tả
+                    </span>
+                    <span id="dicProgress" class="text-xs font-bold text-slate-500">Từ 1 / 262</span>
+                </div>
+
+                <!-- Audio & Clue Box -->
+                <div class="bg-gradient-to-br from-slate-50 to-indigo-50/60 rounded-2xl border border-indigo-100 p-6 text-center mb-6">
+                    <button type="button" onclick="playDictationAudio()" id="dicAudioBtn" class="w-20 h-20 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 hover:from-indigo-700 hover:to-blue-600 text-white text-3xl shadow-lg shadow-indigo-200 flex items-center justify-center mx-auto mb-4 transition transform hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Gợi ý nghĩa tiếng Việt:</p>
+                    <h3 id="dicMeaning" class="text-xl sm:text-2xl font-black text-slate-800 mb-1">thuộc về</h3>
+                    <span id="dicPos" class="inline-block text-xs font-bold text-indigo-600 bg-white px-2.5 py-0.5 rounded-md border border-indigo-100">(v)</span>
+                </div>
+
+                <!-- Input Area -->
+                <form onsubmit="checkDictation(event)" class="space-y-4">
+                    <div>
+                        <label for="dicInput" class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Gõ lại chính xác từ/cụm từ tiếng Anh bạn nghe được:</label>
+                        <input type="text" id="dicInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Nhập từ tiếng Anh tại đây..." class="w-full px-4 py-3.5 text-lg sm:text-xl font-bold text-center rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 outline-none transition">
+                    </div>
+
+                    <div id="dicFeedback" class="hidden rounded-2xl p-4 text-sm font-medium"></div>
+
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <button type="button" onclick="prevDictationWord()" class="py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left"></i> Quay lại
+                        </button>
+                        <button type="submit" id="dicSubmitBtn" class="flex-1 py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-md transition active:scale-95">
+                            <i class="fa-solid fa-check mr-1.5"></i> Kiểm tra
+                        </button>
+                        <button type="button" onclick="showDictationHint()" class="py-3.5 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-sm transition">
+                            <i class="fa-solid fa-lightbulb mr-1"></i> Gợi ý
+                        </button>
+                        <button type="button" onclick="nextDictationWord()" id="dicNextBtn" class="py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-md transition active:scale-95 flex items-center gap-1.5">
+                            Tiếp <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 4: 4-OPTION MULTIPLE CHOICE ==================== -->
+        <section id="view-quiz" class="mode-view hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg border border-slate-200/90 p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">
+                        <i class="fa-solid fa-circle-question mr-1"></i> Trắc nghiệm 4 đáp án
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <select id="quizDirection" onchange="initQuiz()" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 outline-none">
+                            <option value="mixed">Hỗn hợp Anh ↔ Việt</option>
+                            <option value="en-vi">Tiếng Anh → Nghĩa Việt</option>
+                            <option value="vi-en">Nghĩa Việt + Nghe → Tiếng Anh</option>
+                        </select>
+                        <span id="quizCounter" class="text-xs font-bold text-slate-500">Câu 1</span>
+                    </div>
+                </div>
+
+                <!-- Question Prompt -->
+                <div class="bg-gradient-to-br from-indigo-50 via-blue-50 to-cyan-50 rounded-2xl border border-indigo-100 p-6 text-center mb-6 relative">
+                    <button type="button" onclick="speakQuizWord()" id="quizAudioBtn" title="Nghe phát âm" class="w-12 h-12 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white shadow-sm flex items-center justify-center text-lg mx-auto mb-3 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <p id="quizPromptLabel" class="text-xs font-bold uppercase tracking-wider text-indigo-500 mb-1">Chọn nghĩa tiếng Việt đúng của từ:</p>
+                    <h3 id="quizQuestionText" class="text-2xl sm:text-3xl font-black text-slate-800 mb-1">belong to</h3>
+                    <p id="quizSubText" class="text-sm font-mono text-slate-500">/bɪˈlɒŋ tə/</p>
+                </div>
+
+                <!-- 4 Options Grid -->
+                <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+                <!-- Feedback -->
+                <div id="quizFeedback" class="hidden rounded-2xl p-4 text-sm font-bold text-center mb-4"></div>
+
+                <!-- Quay lại / Tiếp -->
+                <div class="flex items-center justify-center gap-3">
+                    <button type="button" id="quizPrevBtn" onclick="prevQuizQuestion()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition flex items-center gap-1.5 disabled:opacity-40">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button type="button" id="quizNextBtn" onclick="nextQuizQuestion()" class="px-7 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition active:scale-95 flex items-center gap-1.5">
+                        Tiếp <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 5: MATCH GAME ==================== -->
+        <section id="view-match" class="mode-view hidden">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200/90 p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-500"></i> Ghép thẻ siêu tốc (6 cặp từ)
+                        </h2>
+                        <p class="text-xs text-slate-500">Chọn 1 thẻ tiếng Anh và 1 thẻ nghĩa tiếng Việt tương ứng</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-100 px-4 py-2 rounded-xl font-mono font-black text-indigo-700 text-base flex items-center gap-2">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="matchTimer">00.0s</span>
+                        </div>
+                        <button type="button" onclick="initMatchGame()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Ván mới
+                        </button>
+                    </div>
+                </div>
+
+                <div id="matchGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+
+                <div id="matchCompleteBanner" class="hidden text-center py-8 px-4">
+                    <div class="w-20 h-20 rounded-full bg-amber-100 text-amber-500 text-4xl flex items-center justify-center mx-auto mb-4 shadow-inner">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-800 mb-2">Xuất sắc! Bạn đã ghép xong tất cả!</h3>
+                    <p id="matchFinalTime" class="text-base font-bold text-indigo-600 mb-6">Thời gian hoàn thành: 12.4s</p>
+                    <button type="button" onclick="initMatchGame()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-extrabold shadow-lg hover:opacity-95 transition">
+                        <i class="fa-solid fa-play mr-1.5"></i> Chơi ván tiếp theo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-xs text-slate-400 font-medium pb-4">
+            Hệ thống ôn luyện từ vựng Tiếng Anh 7 Global Success (Units 1–12) • Biên soạn dành riêng cho học sinh <strong>Tiếng Anh Ms Tuyết</strong>
+        </footer>
+    </main>
+
+    <script>
+        const VOCAB_DATA = [
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "belong to",
+                        "pos": "(v)",
+                        "ipa": "/bɪˈlɒŋ tə/",
+                        "meaning": "thuộc về"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "benefit",
+                        "pos": "(n)",
+                        "ipa": "/ˈbenɪfɪt/",
+                        "meaning": "lợi ích"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "bug",
+                        "pos": "(n)",
+                        "ipa": "/bʌɡ/",
+                        "meaning": "con bọ"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "cardboard",
+                        "pos": "(n)",
+                        "ipa": "/ˈkɑːdbɔːd/",
+                        "meaning": "bìa các tông"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "dollhouse",
+                        "pos": "(n)",
+                        "ipa": "/ˈdɒlhaʊs/",
+                        "meaning": "nhà búp bê"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "gardening",
+                        "pos": "(n)",
+                        "ipa": "/ˈɡɑːdnɪŋ/",
+                        "meaning": "làm vườn"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "glue",
+                        "pos": "(n)",
+                        "ipa": "/ɡluː/",
+                        "meaning": "keo dán / hồ"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "horse riding",
+                        "pos": "(n)",
+                        "ipa": "/ˈhɔːs raɪdɪŋ/",
+                        "meaning": "cưỡi ngựa"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "insect",
+                        "pos": "(n)",
+                        "ipa": "/ˈɪnsekt/",
+                        "meaning": "côn trùng"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "jogging",
+                        "pos": "(n)",
+                        "ipa": "/ˈdʒɒɡɪŋ/",
+                        "meaning": "đi / chạy bộ thư giãn"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "making models",
+                        "pos": "(n.p)",
+                        "ipa": "/ˈmeɪkɪŋ ˈmɒdlz/",
+                        "meaning": "làm mô hình"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "maturity",
+                        "pos": "(n)",
+                        "ipa": "/məˈtʃʊərəti/",
+                        "meaning": "sự trưởng thành"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "patient",
+                        "pos": "(adj)",
+                        "ipa": "/ˈpeɪʃnt/",
+                        "meaning": "kiên nhẫn"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "popular",
+                        "pos": "(adj)",
+                        "ipa": "/ˈpɒpjələ/",
+                        "meaning": "được nhiều người ưa thích"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "responsibility",
+                        "pos": "(n)",
+                        "ipa": "/rɪˌspɒnsəˈbɪləti/",
+                        "meaning": "sự chịu trách nhiệm"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "set",
+                        "pos": "(v)",
+                        "ipa": "/set/",
+                        "meaning": "(mặt trời) lặn"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "stress",
+                        "pos": "(n)",
+                        "ipa": "/stres/",
+                        "meaning": "sự căng thẳng"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "take on",
+                        "pos": "(phr.v)",
+                        "ipa": "/teɪk ɒn/",
+                        "meaning": "nhận thêm"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "unusual",
+                        "pos": "(adj)",
+                        "ipa": "/ʌnˈjuːʒuəl/",
+                        "meaning": "khác thường"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "valuable",
+                        "pos": "(adj)",
+                        "ipa": "/ˈvæljuəbl/",
+                        "meaning": "quý giá"
+            },
+            {
+                        "unit": 1,
+                        "unitName": "Unit 1: Hobbies",
+                        "word": "yoga",
+                        "pos": "(n)",
+                        "ipa": "/ˈjəʊɡə/",
+                        "meaning": "yoga"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "acne",
+                        "pos": "(n)",
+                        "ipa": "/ˈækni/",
+                        "meaning": "mụn trứng cá"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "affect",
+                        "pos": "(v)",
+                        "ipa": "/əˈfekt/",
+                        "meaning": "tác động, ảnh hưởng đến"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "avoid",
+                        "pos": "(v)",
+                        "ipa": "/əˈvɔɪd/",
+                        "meaning": "tránh"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "chapped",
+                        "pos": "(adj)",
+                        "ipa": "/tʃæpt/",
+                        "meaning": "bị nứt nẻ, hiện tượng nứt nẻ (trên da)"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "dim",
+                        "pos": "(adj)",
+                        "ipa": "/dɪm/",
+                        "meaning": "lờ mờ, không đủ sáng"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "disease",
+                        "pos": "(n)",
+                        "ipa": "/dɪˈziːz/",
+                        "meaning": "bệnh"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "eye drops",
+                        "pos": "(n)",
+                        "ipa": "/ˈaɪ drɒps/",
+                        "meaning": "thuốc nhỏ mắt"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "fat",
+                        "pos": "(n)",
+                        "ipa": "/fæt/",
+                        "meaning": "mỡ"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "fit",
+                        "pos": "(adj)",
+                        "ipa": "/fɪt/",
+                        "meaning": "gọn gàng, cân đối"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "health",
+                        "pos": "(n)",
+                        "ipa": "/helθ/",
+                        "meaning": "sức khoẻ"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "healthy",
+                        "pos": "(adj)",
+                        "ipa": "/ˈhelθi/",
+                        "meaning": "khoẻ mạnh, lành mạnh"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "indoors",
+                        "pos": "(adv)",
+                        "ipa": "/ˌɪnˈdɔːz/",
+                        "meaning": "trong nhà"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "lip balm",
+                        "pos": "(n)",
+                        "ipa": "/ˈlɪp bɑːm/",
+                        "meaning": "kem bôi môi (chống nứt nẻ)"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "pimple",
+                        "pos": "(n)",
+                        "ipa": "/ˈpɪmpl/",
+                        "meaning": "mụn"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "pop",
+                        "pos": "(v)",
+                        "ipa": "/pɒp/",
+                        "meaning": "nặn (mụn)"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "protein",
+                        "pos": "(n)",
+                        "ipa": "/ˈprəʊtiːn/",
+                        "meaning": "chất đạm"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "skin condition",
+                        "pos": "(n)",
+                        "ipa": "/skɪn kənˈdɪʃn/",
+                        "meaning": "tình trạng da"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "soybean",
+                        "pos": "(n)",
+                        "ipa": "/ˈsɔɪbiːn/",
+                        "meaning": "đậu nành"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "sunburn",
+                        "pos": "(n)",
+                        "ipa": "/ˈsʌnbɜːn/",
+                        "meaning": "sự cháy nắng"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "tofu",
+                        "pos": "(n)",
+                        "ipa": "/ˈtəʊfuː/",
+                        "meaning": "đậu phụ"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "virus",
+                        "pos": "(n)",
+                        "ipa": "/ˈvaɪrəs/",
+                        "meaning": "(con) vi rút"
+            },
+            {
+                        "unit": 2,
+                        "unitName": "Unit 2: Healthy living",
+                        "word": "vitamin",
+                        "pos": "(n)",
+                        "ipa": "/ˈvɪtəmɪn/",
+                        "meaning": "vitamin"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "board game",
+                        "pos": "(n)",
+                        "ipa": "/ˈbɔːd ɡeɪm/",
+                        "meaning": "trò chơi trên bàn cờ"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "clean-up activity",
+                        "pos": "(n)",
+                        "ipa": "/ˈkliːn ʌp ækˈtɪvəti/",
+                        "meaning": "hoạt động dọn rửa"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "collect",
+                        "pos": "(v)",
+                        "ipa": "/kəˈlekt/",
+                        "meaning": "thu thập, sưu tầm"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "community",
+                        "pos": "(n)",
+                        "ipa": "/kəˈmjuːnəti/",
+                        "meaning": "cộng đồng"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "community service",
+                        "pos": "(n)",
+                        "ipa": "/kəˌmjuːnəti ˈsɜːvɪs/",
+                        "meaning": "dịch vụ cộng đồng"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "develop",
+                        "pos": "(v)",
+                        "ipa": "/dɪˈveləp/",
+                        "meaning": "phát triển"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "donate",
+                        "pos": "(v)",
+                        "ipa": "/dəʊˈneɪt/",
+                        "meaning": "cho, tặng"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "elderly",
+                        "pos": "(adj)",
+                        "ipa": "/ˈeldəli/",
+                        "meaning": "lớn tuổi, cao tuổi"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "exchange",
+                        "pos": "(v)",
+                        "ipa": "/ɪksˈtʃeɪndʒ/",
+                        "meaning": "trao đổi"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "flooded",
+                        "pos": "(adj)",
+                        "ipa": "/ˈflʌdɪd/",
+                        "meaning": "bị lũ lụt"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "homeless",
+                        "pos": "(adj)",
+                        "ipa": "/ˈhəʊmləs/",
+                        "meaning": "vô gia cư, không có gia đình"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "mountainous",
+                        "pos": "(adj)",
+                        "ipa": "/ˈmaʊntənəs/",
+                        "meaning": "vùng núi"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "nursing",
+                        "pos": "(n)",
+                        "ipa": "/ˈnɜːsɪŋ/",
+                        "meaning": "chăm sóc, điều dưỡng"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "nursing home",
+                        "pos": "(n)",
+                        "ipa": "/ˈnɜːsɪŋ həʊm/",
+                        "meaning": "viện dưỡng lão"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "orphanage",
+                        "pos": "(n)",
+                        "ipa": "/ˈɔːfənɪdʒ/",
+                        "meaning": "trại trẻ mồ côi"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "plant",
+                        "pos": "(v)",
+                        "ipa": "/plɑːnt/",
+                        "meaning": "trồng cây"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "proud",
+                        "pos": "(adj)",
+                        "ipa": "/praʊd/",
+                        "meaning": "tự hào"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "provide",
+                        "pos": "(v)",
+                        "ipa": "/prəˈvaɪd/",
+                        "meaning": "cung cấp"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "rural area",
+                        "pos": "(n)",
+                        "ipa": "/ˈrʊərəl ˈeəriə/",
+                        "meaning": "vùng nông thôn"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "skill",
+                        "pos": "(n)",
+                        "ipa": "/skɪl/",
+                        "meaning": "kĩ năng"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "teenager",
+                        "pos": "(n)",
+                        "ipa": "/ˈtiːneɪdʒə/",
+                        "meaning": "thanh thiếu niên"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "tutor",
+                        "pos": "(v)",
+                        "ipa": "/ˈtjuːtə/",
+                        "meaning": "phụ đạo, dạy học"
+            },
+            {
+                        "unit": 3,
+                        "unitName": "Unit 3: Community service",
+                        "word": "volunteer",
+                        "pos": "(v, n)",
+                        "ipa": "/ˌvɒlənˈtɪə/",
+                        "meaning": "tình nguyện, người tình nguyện"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "anthem",
+                        "pos": "(n)",
+                        "ipa": "/ˈænθəm/",
+                        "meaning": "bài quốc ca"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "character",
+                        "pos": "(n)",
+                        "ipa": "/ˈkærəktə/",
+                        "meaning": "nhân vật (trong phim, tác phẩm văn học …)"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "compose",
+                        "pos": "(v)",
+                        "ipa": "/kəmˈpəʊz/",
+                        "meaning": "soạn, biên soạn"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "composer",
+                        "pos": "(n)",
+                        "ipa": "/kəmˈpəʊzə/",
+                        "meaning": "nhà soạn nhạc, nhạc sĩ"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "concert",
+                        "pos": "(n)",
+                        "ipa": "/ˈkɒnsət/",
+                        "meaning": "buổi hoà nhạc"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "control",
+                        "pos": "(v)",
+                        "ipa": "/kənˈtrəʊl/",
+                        "meaning": "điều khiển"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "country music",
+                        "pos": "(n)",
+                        "ipa": "/ˈkʌntri mjuːzɪk/",
+                        "meaning": "nhạc đồng quê"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "exhibition",
+                        "pos": "(n)",
+                        "ipa": "/ˌeksɪˈbɪʃn/",
+                        "meaning": "cuộc triển lãm"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "folk music",
+                        "pos": "(n)",
+                        "ipa": "/ˈfəʊk mjuːzɪk/",
+                        "meaning": "nhạc dân gian, nhạc truyền thống"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "gallery",
+                        "pos": "(n)",
+                        "ipa": "/ˈɡæləri/",
+                        "meaning": "phòng triển lãm tranh"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "musical instrument",
+                        "pos": "(n)",
+                        "ipa": "/ˌmjuːzɪkl ˈɪnstrəmənt/",
+                        "meaning": "nhạc cụ"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "originate",
+                        "pos": "(v)",
+                        "ipa": "/əˈrɪdʒɪneɪt/",
+                        "meaning": "bắt nguồn, xuất phát từ"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "perform",
+                        "pos": "(v)",
+                        "ipa": "/pəˈfɔːm/",
+                        "meaning": "biểu diễn, trình diễn"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "performance",
+                        "pos": "(n)",
+                        "ipa": "/pəˈfɔːməns/",
+                        "meaning": "sự trình diễn, tiết mục biểu diễn, buổi biểu diễn"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "photography",
+                        "pos": "(n)",
+                        "ipa": "/fəˈtɒɡrəfi/",
+                        "meaning": "nhiếp ảnh"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "portrait",
+                        "pos": "(n)",
+                        "ipa": "/ˈpɔːtreɪt/",
+                        "meaning": "bức chân dung"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "prefer",
+                        "pos": "(v)",
+                        "ipa": "/prɪˈfɜː/",
+                        "meaning": "thích hơn"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "puppet",
+                        "pos": "(n)",
+                        "ipa": "/ˈpʌpɪt/",
+                        "meaning": "con rối"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "sculpture",
+                        "pos": "(n)",
+                        "ipa": "/ˈskʌlptʃə/",
+                        "meaning": "điêu khắc, tác phẩm điêu khắc"
+            },
+            {
+                        "unit": 4,
+                        "unitName": "Unit 4: Music and arts",
+                        "word": "water puppetry",
+                        "pos": "(n)",
+                        "ipa": "/ˈwɔːtə ˈpʌpɪtri/",
+                        "meaning": "múa rối nước"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "beef",
+                        "pos": "(n)",
+                        "ipa": "/biːf/",
+                        "meaning": "thịt bò"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "butter",
+                        "pos": "(n)",
+                        "ipa": "/ˈbʌtə/",
+                        "meaning": "bơ"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "dish",
+                        "pos": "(n)",
+                        "ipa": "/dɪʃ/",
+                        "meaning": "món ăn"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "eel",
+                        "pos": "(n)",
+                        "ipa": "/iːl/",
+                        "meaning": "con lươn"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "flour",
+                        "pos": "(n)",
+                        "ipa": "/flaʊə/",
+                        "meaning": "bột"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "fried",
+                        "pos": "(adj)",
+                        "ipa": "/fraɪd/",
+                        "meaning": "được chiên / rán"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "green tea",
+                        "pos": "(n)",
+                        "ipa": "/ˌɡriːn ˈtiː/",
+                        "meaning": "chè xanh, trà xanh"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "ingredient",
+                        "pos": "(n)",
+                        "ipa": "/ɪnˈɡriːdiənt/",
+                        "meaning": "thành phần (nguyên liệu để tạo một món ăn)"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "juice",
+                        "pos": "(n)",
+                        "ipa": "/dʒuːs/",
+                        "meaning": "nước ép (của quả, rau ...)"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "lemonade",
+                        "pos": "(n)",
+                        "ipa": "/ˌleməˈneɪd/",
+                        "meaning": "nước chanh"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "mineral water",
+                        "pos": "(n)",
+                        "ipa": "/ˈmɪnərəl wɔːtə/",
+                        "meaning": "nước khoáng"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "noodles",
+                        "pos": "(n)",
+                        "ipa": "/ˈnuːdlz/",
+                        "meaning": "mì, mì sợi, phở"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "omelette",
+                        "pos": "(n)",
+                        "ipa": "/ˈɒmlət/",
+                        "meaning": "trứng tráng"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "onion",
+                        "pos": "(n)",
+                        "ipa": "/ˈʌnjən/",
+                        "meaning": "củ hành"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "pancake",
+                        "pos": "(n)",
+                        "ipa": "/ˈpænkeɪk/",
+                        "meaning": "bánh kếp"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "pepper",
+                        "pos": "(n)",
+                        "ipa": "/ˈpepə/",
+                        "meaning": "hạt tiêu"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "pie",
+                        "pos": "(n)",
+                        "ipa": "/paɪ/",
+                        "meaning": "bánh nướng, bánh hấp"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "pork",
+                        "pos": "(n)",
+                        "ipa": "/pɔːk/",
+                        "meaning": "thịt lợn"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "recipe",
+                        "pos": "(n)",
+                        "ipa": "/ˈresɪpi/",
+                        "meaning": "công thức làm món ăn"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "roast",
+                        "pos": "(adj)",
+                        "ipa": "/rəʊst/",
+                        "meaning": "(được) quay, nướng"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "salt",
+                        "pos": "(n)",
+                        "ipa": "/sɔːlt/",
+                        "meaning": "muối"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "sauce",
+                        "pos": "(n)",
+                        "ipa": "/sɔːs/",
+                        "meaning": "nước chấm, nước xốt"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "shrimp",
+                        "pos": "(n)",
+                        "ipa": "/ʃrɪmp/",
+                        "meaning": "con tôm"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "soup",
+                        "pos": "(n)",
+                        "ipa": "/suːp/",
+                        "meaning": "xúp, canh, cháo"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "spring roll",
+                        "pos": "(n)",
+                        "ipa": "/sprɪŋ rəʊl/",
+                        "meaning": "nem rán"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "tablespoon",
+                        "pos": "(n)",
+                        "ipa": "/ˈteɪblspuːn/",
+                        "meaning": "khối lượng đựng trong một thìa / muỗng xúp"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "teaspoon",
+                        "pos": "(n)",
+                        "ipa": "/ˈtiːspuːn/",
+                        "meaning": "khối lượng đựng trong một thìa nhỏ dùng để quấy trà"
+            },
+            {
+                        "unit": 5,
+                        "unitName": "Unit 5: Food and drink",
+                        "word": "toast",
+                        "pos": "(n)",
+                        "ipa": "/təʊst/",
+                        "meaning": "bánh mì nướng"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "celebrate",
+                        "pos": "(v)",
+                        "ipa": "/ˈselɪbreɪt/",
+                        "meaning": "kỉ niệm, tổ chức"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "entrance exam",
+                        "pos": "(n)",
+                        "ipa": "/ˈentrəns ɪɡˈzæm/",
+                        "meaning": "kì thi đầu vào"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "equipment",
+                        "pos": "(n)",
+                        "ipa": "/ɪˈkwɪpmənt/",
+                        "meaning": "đồ dùng, thiết bị"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "extra",
+                        "pos": "(adj)",
+                        "ipa": "/ˈekstrə/",
+                        "meaning": "thêm"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "facility",
+                        "pos": "(n)",
+                        "ipa": "/fəˈsɪləti/",
+                        "meaning": "thiết bị, tiện nghi"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "gifted",
+                        "pos": "(adj)",
+                        "ipa": "/ˈɡɪftɪd/",
+                        "meaning": "năng khiếu"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "laboratory",
+                        "pos": "(n)",
+                        "ipa": "/ləˈbɒrətri/",
+                        "meaning": "phòng thí nghiệm"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "lower secondary school",
+                        "pos": "(n)",
+                        "ipa": "/ˈləʊə ˈsekəndri skuːl/",
+                        "meaning": "trường trung học cơ sở"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "midterm",
+                        "pos": "(adj)",
+                        "ipa": "/ˌmɪdˈtɜːm/",
+                        "meaning": "giữa học kì"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "outdoor",
+                        "pos": "(adj)",
+                        "ipa": "/ˈaʊtdɔː/",
+                        "meaning": "ngoài trời"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "private",
+                        "pos": "(adj)",
+                        "ipa": "/ˈpraɪvət/",
+                        "meaning": "riêng tư"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "projector",
+                        "pos": "(n)",
+                        "ipa": "/prəˈdʒektə/",
+                        "meaning": "máy chiếu"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "resource",
+                        "pos": "(n)",
+                        "ipa": "/rɪˈsɔːs/, /rɪˈzɔːs/",
+                        "meaning": "tài nguyên"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "royal",
+                        "pos": "(adj)",
+                        "ipa": "/ˈrɔɪəl/",
+                        "meaning": "thuộc hoàng gia"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "service",
+                        "pos": "(n)",
+                        "ipa": "/ˈsɜːvɪs/",
+                        "meaning": "dịch vụ"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "share",
+                        "pos": "(v)",
+                        "ipa": "/ʃeə/",
+                        "meaning": "chia sẻ"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "talented",
+                        "pos": "(adj)",
+                        "ipa": "/ˈtæləntɪd/",
+                        "meaning": "tài năng"
+            },
+            {
+                        "unit": 6,
+                        "unitName": "Unit 6: A visit to a school",
+                        "word": "well-known",
+                        "pos": "(adj)",
+                        "ipa": "/ˌwel ˈnəʊn/",
+                        "meaning": "nổi tiếng"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "bumpy",
+                        "pos": "(adj)",
+                        "ipa": "/ˈbʌmpi/",
+                        "meaning": "lồi lõm, nhiều ổ gà"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "distance",
+                        "pos": "(n)",
+                        "ipa": "/ˈdɪstəns/",
+                        "meaning": "khoảng cách"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "fine",
+                        "pos": "(v)",
+                        "ipa": "/faɪn/",
+                        "meaning": "phạt"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "fly",
+                        "pos": "(v)",
+                        "ipa": "/flaɪ/",
+                        "meaning": "bay, lái máy bay, đi trên máy bay"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "handlebars",
+                        "pos": "(n)",
+                        "ipa": "/ˈhændlbɑːz/",
+                        "meaning": "tay lái, ghi đông"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "lane",
+                        "pos": "(n)",
+                        "ipa": "/leɪn/",
+                        "meaning": "làn đường"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "obey traffic rules",
+                        "pos": "(phr.v)",
+                        "ipa": "/əˈbeɪ ˈtræfɪk ruːlz/",
+                        "meaning": "tuân theo luật giao thông"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "passenger",
+                        "pos": "(n)",
+                        "ipa": "/ˈpæsɪndʒə/",
+                        "meaning": "hành khách"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "pavement",
+                        "pos": "(n)",
+                        "ipa": "/ˈpeɪvmənt/",
+                        "meaning": "vỉa hè (cho người đi bộ)"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "pedestrian",
+                        "pos": "(n)",
+                        "ipa": "/pəˈdestriən/",
+                        "meaning": "người đi bộ"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "plane",
+                        "pos": "(n)",
+                        "ipa": "/pleɪn/",
+                        "meaning": "máy bay"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "road sign / traffic sign",
+                        "pos": "(n)",
+                        "ipa": "/ˈrəʊd saɪn/, /ˈtræfɪk saɪn/",
+                        "meaning": "biển báo giao thông"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "roof",
+                        "pos": "(n)",
+                        "ipa": "/ruːf/",
+                        "meaning": "nóc xe, mái nhà"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "safety",
+                        "pos": "(n)",
+                        "ipa": "/ˈseɪfti/",
+                        "meaning": "sự an toàn"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "seatbelt",
+                        "pos": "(n)",
+                        "ipa": "/ˈsiːtbelt/",
+                        "meaning": "đai an toàn"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "signal",
+                        "pos": "(n)",
+                        "ipa": "/ˈsɪɡnəl/",
+                        "meaning": "tín hiệu, dấu hiệu"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "traffic jam",
+                        "pos": "(n)",
+                        "ipa": "/ˈtræfɪk dʒæm/",
+                        "meaning": "tắc đường"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "traffic rule / law",
+                        "pos": "(n)",
+                        "ipa": "/ˈtræfɪk ruːl / lɔː/",
+                        "meaning": "luật giao thông"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "vehicle",
+                        "pos": "(n)",
+                        "ipa": "/ˈviːəkl/",
+                        "meaning": "xe cộ, phương tiện giao thông"
+            },
+            {
+                        "unit": 7,
+                        "unitName": "Unit 7: Traffic",
+                        "word": "zebra crossing",
+                        "pos": "(n)",
+                        "ipa": "/ˌziːbrə ˈkrɒsɪŋ/",
+                        "meaning": "vạch kẻ cho người đi bộ sang đường"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "acting",
+                        "pos": "(n)",
+                        "ipa": "/ˈæktɪŋ/",
+                        "meaning": "diễn xuất"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "comedy",
+                        "pos": "(n)",
+                        "ipa": "/ˈkɒmədi/",
+                        "meaning": "phim hài"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "confusing",
+                        "pos": "(adj)",
+                        "ipa": "/kənˈfjuːzɪŋ/",
+                        "meaning": "khó hiểu, gây bối rối"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "director",
+                        "pos": "(n)",
+                        "ipa": "/dɪˈrektə/",
+                        "meaning": "người đạo diễn (phim, kịch, …)"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "documentary",
+                        "pos": "(n)",
+                        "ipa": "/ˌdɒkjəˈmentri/",
+                        "meaning": "phim tài liệu"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "dull",
+                        "pos": "(adj)",
+                        "ipa": "/dʌl/",
+                        "meaning": "buồn tẻ, chán ngắt"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "enjoyable",
+                        "pos": "(adj)",
+                        "ipa": "/ɪnˈdʒɔɪəbl/",
+                        "meaning": "thú vị, thích thú"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "fantasy",
+                        "pos": "(n)",
+                        "ipa": "/ˈfæntəsi/",
+                        "meaning": "phim giả tưởng"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "frightening",
+                        "pos": "(adj)",
+                        "ipa": "/ˈfraɪtnɪŋ/",
+                        "meaning": "làm sợ hãi, rùng rợn"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "gripping",
+                        "pos": "(adj)",
+                        "ipa": "/ˈɡrɪpɪŋ/",
+                        "meaning": "hấp dẫn, thú vị"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "horror film",
+                        "pos": "(n)",
+                        "ipa": "/ˈhɒrə fɪlm/",
+                        "meaning": "phim kinh dị"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "moving",
+                        "pos": "(adj)",
+                        "ipa": "/ˈmuːvɪŋ/",
+                        "meaning": "cảm động"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "must-see",
+                        "pos": "(n)",
+                        "ipa": "/mʌst ˈsiː/",
+                        "meaning": "bộ phim hấp dẫn, cần xem"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "poster",
+                        "pos": "(n)",
+                        "ipa": "/ˈpəʊstə/",
+                        "meaning": "áp phích quảng cáo"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "review",
+                        "pos": "(n)",
+                        "ipa": "/rɪˈvjuː/",
+                        "meaning": "bài phê bình (về một bộ phim)"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "scary",
+                        "pos": "(adj)",
+                        "ipa": "/ˈskeəri/",
+                        "meaning": "sợ hãi, rùng rợn"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "science fiction",
+                        "pos": "(n)",
+                        "ipa": "/ˈsaɪəns ˈfɪkʃən/",
+                        "meaning": "thể loại phim khoa học viễn tưởng"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "shocking",
+                        "pos": "(adj)",
+                        "ipa": "/ˈʃɒkɪŋ/",
+                        "meaning": "làm sửng sốt"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "star",
+                        "pos": "(v)",
+                        "ipa": "/stɑː/",
+                        "meaning": "đóng vai chính"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "survey",
+                        "pos": "(n)",
+                        "ipa": "/ˈsɜːveɪ/",
+                        "meaning": "cuộc khảo sát"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "twin",
+                        "pos": "(n)",
+                        "ipa": "/twɪn/",
+                        "meaning": "đứa trẻ sinh đôi"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "violent",
+                        "pos": "(adj)",
+                        "ipa": "/ˈvaɪələnt/",
+                        "meaning": "có nhiều cảnh bạo lực"
+            },
+            {
+                        "unit": 8,
+                        "unitName": "Unit 8: Film",
+                        "word": "wizard",
+                        "pos": "(n)",
+                        "ipa": "/ˈwɪzəd/",
+                        "meaning": "phù thuỷ"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "candy",
+                        "pos": "(n)",
+                        "ipa": "/ˈkændi/",
+                        "meaning": "kẹo"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "Cannes Film Festival",
+                        "pos": "(n)",
+                        "ipa": "/kæn fɪlm ˈfestɪvl/",
+                        "meaning": "Liên hoan phim Cannes"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "carve",
+                        "pos": "(v)",
+                        "ipa": "/kɑːv/",
+                        "meaning": "chạm, khắc"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "costume",
+                        "pos": "(n)",
+                        "ipa": "/ˈkɒstjuːm/",
+                        "meaning": "trang phục"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "decorate",
+                        "pos": "(v)",
+                        "ipa": "/ˈdekəreɪt/",
+                        "meaning": "trang trí"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "decoration",
+                        "pos": "(n)",
+                        "ipa": "/ˌdekəˈreɪʃn/",
+                        "meaning": "đồ trang trí"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "disappointing",
+                        "pos": "(adj)",
+                        "ipa": "/ˌdɪsəˈpɔɪntɪŋ/",
+                        "meaning": "đáng thất vọng"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "disappointment",
+                        "pos": "(n)",
+                        "ipa": "/ˌdɪsəˈpɔɪntmənt/",
+                        "meaning": "sự thất vọng"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "Dutch",
+                        "pos": "(adj, n)",
+                        "ipa": "/dʌtʃ/",
+                        "meaning": "thuộc về Hà Lan, người Hà Lan"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "Easter",
+                        "pos": "(n)",
+                        "ipa": "/ˈiːstə/",
+                        "meaning": "Lễ Phục sinh"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "feast",
+                        "pos": "(n)",
+                        "ipa": "/fiːst/",
+                        "meaning": "bữa tiệc"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "feature",
+                        "pos": "(v)",
+                        "ipa": "/ˈfiːtʃə/",
+                        "meaning": "trình diễn đặc biệt"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "fireworks display",
+                        "pos": "(n)",
+                        "ipa": "/ˈfaɪəwɜːks dɪˈspleɪ/",
+                        "meaning": "bắn pháo hoa"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "float",
+                        "pos": "(n)",
+                        "ipa": "/fləʊt/",
+                        "meaning": "xe diễu hành"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "folk dance",
+                        "pos": "(n)",
+                        "ipa": "/ˈfəʊk dɑːns/",
+                        "meaning": "điệu nhảy / múa dân gian"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "Mid-Autumn Festival",
+                        "pos": "(n)",
+                        "ipa": "/ˈmɪd ɔːtəm ˈfestɪvl/",
+                        "meaning": "Tết Trung thu"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "(the) Netherlands",
+                        "pos": "(n)",
+                        "ipa": "/ˈneðələndz/",
+                        "meaning": "nước Hà Lan"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "parade",
+                        "pos": "(n)",
+                        "ipa": "/pəˈreɪd/",
+                        "meaning": "cuộc diễu hành"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "prosperity",
+                        "pos": "(n)",
+                        "ipa": "/prɒˈsperəti/",
+                        "meaning": "sự thịnh vượng, sự phồn vinh"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "symbol",
+                        "pos": "(n)",
+                        "ipa": "/ˈsɪmbl/",
+                        "meaning": "biểu tượng"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "take part in",
+                        "pos": "(phr.v)",
+                        "ipa": "/ˈteɪk pɑːt ɪn/",
+                        "meaning": "tham gia"
+            },
+            {
+                        "unit": 9,
+                        "unitName": "Unit 9: Festival around the world",
+                        "word": "Thanksgiving",
+                        "pos": "(n)",
+                        "ipa": "/ˌθæŋksˈɡɪvɪŋ/",
+                        "meaning": "Lễ Tạ ơn"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "available",
+                        "pos": "(adj)",
+                        "ipa": "/əˈveɪləbl/",
+                        "meaning": "sẵn có"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "electricity",
+                        "pos": "(n)",
+                        "ipa": "/ɪˌlekˈtrɪsəti/",
+                        "meaning": "điện năng"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "energy",
+                        "pos": "(n)",
+                        "ipa": "/ˈenədʒi/",
+                        "meaning": "năng lượng"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "hydro",
+                        "pos": "(adj)",
+                        "ipa": "/ˈhaɪdrəʊ/",
+                        "meaning": "liên quan đến nước"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "light bulb",
+                        "pos": "(n)",
+                        "ipa": "/ˈlaɪt bʌlb/",
+                        "meaning": "bóng đèn"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "limited",
+                        "pos": "(adj)",
+                        "ipa": "/ˈlɪmɪtɪd/",
+                        "meaning": "bị hạn chế"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "non-renewable",
+                        "pos": "(adj)",
+                        "ipa": "/ˌnɒn rɪˈnjuːəbl/",
+                        "meaning": "không thể tái tạo"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "nuclear",
+                        "pos": "(adj)",
+                        "ipa": "/ˈnjuːkliə/",
+                        "meaning": "thuộc về hạt nhân"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "overcool",
+                        "pos": "(v)",
+                        "ipa": "/ˌəʊvəˈkuːl/",
+                        "meaning": "làm cho quá lạnh"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "overheat",
+                        "pos": "(v)",
+                        "ipa": "/ˌəʊvəˈhiːt/",
+                        "meaning": "làm cho quá nóng"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "panel",
+                        "pos": "(n)",
+                        "ipa": "/ˈpænl/",
+                        "meaning": "tấm ghép"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "produce",
+                        "pos": "(v)",
+                        "ipa": "/prəˈdjuːs/",
+                        "meaning": "sản xuất"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "reduce",
+                        "pos": "(v)",
+                        "ipa": "/rɪˈdjuːs/",
+                        "meaning": "giảm"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "renewable",
+                        "pos": "(adj)",
+                        "ipa": "/rɪˈnjuːəbl/",
+                        "meaning": "có thể tái tạo"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "replace",
+                        "pos": "(v)",
+                        "ipa": "/rɪˈpleɪs/",
+                        "meaning": "thay thế"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "solar",
+                        "pos": "(adj)",
+                        "ipa": "/ˈsəʊlə/",
+                        "meaning": "liên quan đến mặt trời"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "source",
+                        "pos": "(n)",
+                        "ipa": "/sɔːs/",
+                        "meaning": "nguồn"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "syllable",
+                        "pos": "(n)",
+                        "ipa": "/ˈsɪləbl/",
+                        "meaning": "âm tiết"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "tap",
+                        "pos": "(n)",
+                        "ipa": "/tæp/",
+                        "meaning": "vòi"
+            },
+            {
+                        "unit": 10,
+                        "unitName": "Unit 10: Energy sources",
+                        "word": "warm",
+                        "pos": "(v)",
+                        "ipa": "/wɔːm/",
+                        "meaning": "(làm cho) ấm lên, nóng lên"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "appear",
+                        "pos": "(v)",
+                        "ipa": "/əˈpɪə(r)/",
+                        "meaning": "xuất hiện"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "autopilot",
+                        "pos": "(adj, n)",
+                        "ipa": "/ˈɔːtəʊpaɪlət/",
+                        "meaning": "lái tự động"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "bamboo-copter",
+                        "pos": "(n)",
+                        "ipa": "/ˌbæmˈbuː ˈkɒptə(r)/",
+                        "meaning": "chong chóng tre"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "comfortable",
+                        "pos": "(adj)",
+                        "ipa": "/ˈkʌmftəbl/",
+                        "meaning": "thoải mái, đủ tiện nghi"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "convenient",
+                        "pos": "(adj)",
+                        "ipa": "/kənˈviːniənt/",
+                        "meaning": "thuận tiện, tiện lợi"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "disappear",
+                        "pos": "(v)",
+                        "ipa": "/ˌdɪsəˈpɪə/",
+                        "meaning": "biến mất"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "driverless",
+                        "pos": "(adj)",
+                        "ipa": "/ˈdraɪvələs/",
+                        "meaning": "không người lái"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "eco-friendly",
+                        "pos": "(adj)",
+                        "ipa": "/ˌiːkəʊ ˈfrendli/",
+                        "meaning": "thân thiện với môi trường"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "economical",
+                        "pos": "(adj)",
+                        "ipa": "/ˌiːkəˈnɒmɪkl/",
+                        "meaning": "tiết kiệm nhiên liệu"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "fume",
+                        "pos": "(n)",
+                        "ipa": "/fjuːm/",
+                        "meaning": "khói"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "function",
+                        "pos": "(n)",
+                        "ipa": "/ˈfʌŋkʃn/",
+                        "meaning": "chức năng"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "hyperloop",
+                        "pos": "(n)",
+                        "ipa": "/ˈhaɪpəluːp/",
+                        "meaning": "hệ thống giao thông tốc độ cao"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "mode of travel",
+                        "pos": "(n)",
+                        "ipa": "/məʊd əv ˈtrævl/",
+                        "meaning": "phương thức đi lại"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "pedal",
+                        "pos": "(v)",
+                        "ipa": "/ˈpedl/",
+                        "meaning": "đạp (xe đạp)"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "run on",
+                        "pos": "(phr.v)",
+                        "ipa": "/rʌn ɒn/",
+                        "meaning": "chạy bằng (nhiên liệu nào)"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "sail",
+                        "pos": "(v)",
+                        "ipa": "/seɪl/",
+                        "meaning": "lướt buồm"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "skyTran",
+                        "pos": "(n)",
+                        "ipa": "/skaɪtræn/",
+                        "meaning": "hệ thống tàu điện trên không"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "solar-powered",
+                        "pos": "(adj)",
+                        "ipa": "/ˌsəʊlə ˈpaʊəd/",
+                        "meaning": "chạy bằng năng lượng mặt trời"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "solar-powered ship",
+                        "pos": "(n)",
+                        "ipa": "/ˌsəʊlə ˈpaʊəd ʃɪp/",
+                        "meaning": "tàu thuỷ chạy bằng năng lượng mặt trời"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "solowheel",
+                        "pos": "(n)",
+                        "ipa": "/ˈsəʊləʊwiːl/",
+                        "meaning": "phương tiện tự hành cá nhân một bánh"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "walkcar",
+                        "pos": "(n)",
+                        "ipa": "/wɔːkɑː/",
+                        "meaning": "ô tô tự hành dùng chân"
+            },
+            {
+                        "unit": 11,
+                        "unitName": "Unit 11: Travelling in the future",
+                        "word": "teleporter",
+                        "pos": "(n)",
+                        "ipa": "/ˈtelɪpɔːtə/",
+                        "meaning": "phương tiện di chuyển tức thời"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "amazement",
+                        "pos": "(n)",
+                        "ipa": "/əˈmeɪzmənt/",
+                        "meaning": "sự ngạc nhiên, kinh ngạc (một cách thích thú)"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "amazing",
+                        "pos": "(adj)",
+                        "ipa": "/əˈmeɪzɪŋ/",
+                        "meaning": "ngạc nhiên (một cách thích thú)"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "ancient",
+                        "pos": "(adj)",
+                        "ipa": "/ˈeɪnʃənt/",
+                        "meaning": "cổ, lâu đời"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "Australia",
+                        "pos": "(n)",
+                        "ipa": "/ɒˈstreɪliə/",
+                        "meaning": "nước Úc"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "Canada",
+                        "pos": "(n)",
+                        "ipa": "/ˈkænədə/",
+                        "meaning": "nước Ca-na-đa"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "capital",
+                        "pos": "(n)",
+                        "ipa": "/ˈkæpɪtl/",
+                        "meaning": "thủ đô"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "castle",
+                        "pos": "(n)",
+                        "ipa": "/ˈkɑːsl/",
+                        "meaning": "pháo đài"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "coastline",
+                        "pos": "(n)",
+                        "ipa": "/ˈkəʊstlaɪn/",
+                        "meaning": "đường bờ biển"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "culture",
+                        "pos": "(n)",
+                        "ipa": "/ˈkʌltʃə/",
+                        "meaning": "nền văn hoá"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "historic",
+                        "pos": "(adj)",
+                        "ipa": "/hɪˈstɒrɪk/",
+                        "meaning": "có giá trị lịch sử"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "island country",
+                        "pos": "(n)",
+                        "ipa": "/ˈaɪlənd ˈkʌntri/",
+                        "meaning": "đảo quốc"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "kilt",
+                        "pos": "(n)",
+                        "ipa": "/kɪlt/",
+                        "meaning": "váy truyền thống của đàn ông Xcốt-len"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "landscape",
+                        "pos": "(n)",
+                        "ipa": "/ˈlændskeɪp/",
+                        "meaning": "phong cảnh"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "local",
+                        "pos": "(adj)",
+                        "ipa": "/ˈləʊkl/",
+                        "meaning": "thuộc về địa phương"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "native",
+                        "pos": "(adj)",
+                        "ipa": "/ˈneɪtɪv/",
+                        "meaning": "(cái gì, con gì) nguyên thuỷ, nguyên gốc (của một vùng đất)"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "New Zealand",
+                        "pos": "(n)",
+                        "ipa": "/ˌnjuː ˈziːlənd/",
+                        "meaning": "nước Niu Di-lân"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "penguin",
+                        "pos": "(n)",
+                        "ipa": "/ˈpeŋɡwɪn/",
+                        "meaning": "chim cánh cụt"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "shining",
+                        "pos": "(adj)",
+                        "ipa": "/ˈʃaɪnɪŋ/",
+                        "meaning": "chói chang, chan hòa ánh nắng"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "sunset",
+                        "pos": "(n)",
+                        "ipa": "/ˈsʌnset/",
+                        "meaning": "mặt trời lặn"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "tattoo",
+                        "pos": "(n)",
+                        "ipa": "/təˈtuː/",
+                        "meaning": "hình xăm"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "(the) UK",
+                        "pos": "(n)",
+                        "ipa": "/ˌjuː ˈkeɪ/",
+                        "meaning": "Liên hiệp Vương quốc Anh và Bắc Ai-len"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "(the) USA",
+                        "pos": "(n)",
+                        "ipa": "/ˌjuː es ˈeɪ/",
+                        "meaning": "Hợp chúng quốc Hoa Kì"
+            },
+            {
+                        "unit": 12,
+                        "unitName": "Unit 12: English-speaking countries",
+                        "word": "tower",
+                        "pos": "(n)",
+                        "ipa": "/ˈtaʊə/",
+                        "meaning": "tháp"
+            }
+];
+        const UNIT_LIST = [
+                {
+                                "id": "all",
+                                "label": "Tất cả (Units 1–12)"
+                },
+                {
+                                "id": 1,
+                                "label": "Unit 1: Hobbies"
+                },
+                {
+                                "id": 2,
+                                "label": "Unit 2: Healthy living"
+                },
+                {
+                                "id": 3,
+                                "label": "Unit 3: Community service"
+                },
+                {
+                                "id": 4,
+                                "label": "Unit 4: Music and arts"
+                },
+                {
+                                "id": 5,
+                                "label": "Unit 5: Food and drink"
+                },
+                {
+                                "id": 6,
+                                "label": "Unit 6: A visit to a school"
+                },
+                {
+                                "id": 7,
+                                "label": "Unit 7: Traffic"
+                },
+                {
+                                "id": 8,
+                                "label": "Unit 8: Film"
+                },
+                {
+                                "id": 9,
+                                "label": "Unit 9: Festival around the world"
+                },
+                {
+                                "id": 10,
+                                "label": "Unit 10: Energy sources"
+                },
+                {
+                                "id": 11,
+                                "label": "Unit 11: Travelling in the future"
+                },
+                {
+                                "id": 12,
+                                "label": "Unit 12: English-speaking countries"
+                }
+];
+
+        let selectedUnit = 'all';
+        let currentMode = 'list';
+        let stats = { correct: 0, wrong: 0, streak: 0 };
+
+        // Flashcard state
+        let fcDeck = [];
+        let fcIndex = 0;
+        let fcFlipped = false;
+
+        // Dictation state
+        let dicDeck = [];
+        let dicIndex = 0;
+        let dicMustRetype = false;
+        let dicSolved = false;
+
+        // Quiz state (with history for Quay lại / Tiếp)
+        let quizHistory = [];
+        let quizPos = -1;
+        let quizCurrentItem = null;
+        let quizAnswered = false;
+
+        // Match game state
+        let matchSelected = [];
+        let matchMatchedPairs = 0;
+        let matchTotalPairs = 6;
+        let matchStartTime = 0;
+        let matchTimerInterval = null;
+
+        // =========================================================================
+        // SPEECH SYNTHESIS (en-GB 1.00x) & WEB AUDIO SOUND FX
+        // =========================================================================
+        let gbVoice = null;
+
+        function loadVoices() {
+            const voices = window.speechSynthesis.getVoices();
+            gbVoice = voices.find(v => v.lang === 'en-GB' && v.name.includes('Google')) ||
+                      voices.find(v => v.lang === 'en-GB' && /Libby|Sonia|George|Hazel|Daniel/i.test(v.name)) ||
+                      voices.find(v => v.lang === 'en-GB') ||
+                      voices.find(v => v.lang.startsWith('en-'));
+        }
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function cleanForSpeech(text) {
+            let cleaned = text.split('/')[0];
+            cleaned = cleaned.replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+            return cleaned;
+        }
+
+        function speakWord(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(cleanForSpeech(text));
+            utter.lang = 'en-GB';
+            utter.rate = 1.0;
+            utter.pitch = 1.0;
+            if (gbVoice) utter.voice = gbVoice;
+            window.speechSynthesis.speak(utter);
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playSoundEffect(isCorrect) {
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                if (isCorrect) {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.07 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.36);
+                    });
+                } else {
+                    [220, 175].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        osc.frequency.exponentialRampToValueAtTime(freq * 0.75, now + idx * 0.14 + 0.22);
+                        gain.gain.setValueAtTime(0.18, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.24);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // =========================================================================
+        // FULLSCREEN FIREWORKS ENGINE
+        // =========================================================================
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animRunning = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class FireworkParticle {
+            constructor(x, y, color, velocity, gravity, decay, size, shape = 'circle') {
+                this.x = x; this.y = y; this.color = color;
+                this.vx = velocity.x; this.vy = velocity.y;
+                this.gravity = gravity; this.alpha = 1; this.decay = decay;
+                this.size = size; this.shape = shape;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.25;
+            }
+            update() {
+                this.vx *= 0.96; this.vy *= 0.96; this.vy += this.gravity;
+                this.x += this.vx; this.y += this.vy;
+                this.alpha -= this.decay; this.rotation += this.rotSpeed;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                if (this.shape === 'confetti') {
+                    ctx.fillRect(-this.size, -this.size * 0.5, this.size * 2, this.size);
+                } else if (this.shape === 'spark') {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size * 1.8); ctx.lineTo(this.size * 0.6, 0);
+                    ctx.lineTo(0, this.size * 1.8); ctx.lineTo(-this.size * 0.6, 0);
+                    ctx.closePath(); ctx.fill();
+                } else {
+                    ctx.beginPath(); ctx.arc(0, 0, this.size, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function triggerFireworks(type) {
+            const w = canvas.width, h = canvas.height;
+            if (type === 'correct') {
+                const palette = ['#22c55e', '#3b82f6', '#eab308', '#ec4899', '#8b5cf6', '#06b6d4', '#f97316'];
+                [{ x: w * 0.28, y: h * 0.35 }, { x: w * 0.72, y: h * 0.35 }, { x: w * 0.50, y: h * 0.25 }].forEach(c => {
+                    for (let i = 0; i < 48; i++) {
+                        const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.2;
+                        const speed = 4 + Math.random() * 9;
+                        particles.push(new FireworkParticle(c.x, c.y, palette[Math.floor(Math.random() * palette.length)],
+                            { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed - 1.5 }, 0.14, 0.015 + Math.random() * 0.01, 3.5 + Math.random() * 3, i % 3 === 0 ? 'confetti' : 'circle'));
+                    }
+                });
+            } else {
+                const wrongPalette = ['#ef4444', '#dc2626', '#f97316', '#f59e0b', '#991b1b'];
+                [{ x: w * 0.35, y: h * 0.42 }, { x: w * 0.65, y: h * 0.42 }].forEach(c => {
+                    for (let i = 0; i < 45; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = 3.5 + Math.random() * 8.5;
+                        particles.push(new FireworkParticle(c.x, c.y, wrongPalette[Math.floor(Math.random() * wrongPalette.length)],
+                            { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed }, 0.22, 0.018 + Math.random() * 0.012, 4 + Math.random() * 3, 'spark'));
+                    }
+                });
+                const appEl = document.getElementById('appContainer');
+                appEl.classList.remove('shake-effect');
+                void appEl.offsetWidth;
+                appEl.classList.add('shake-effect');
+            }
+            if (!animRunning) { animRunning = true; animateFireworks(); }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update(); particles[i].draw();
+                if (particles[i].alpha <= 0) particles.splice(i, 1);
+            }
+            if (particles.length > 0) requestAnimationFrame(animateFireworks);
+            else { animRunning = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+        }
+
+        function recordResult(isCorrect) {
+            if (isCorrect) {
+                stats.correct++; stats.streak++;
+                playSoundEffect(true); triggerFireworks('correct');
+            } else {
+                stats.wrong++; stats.streak = 0;
+                playSoundEffect(false); triggerFireworks('wrong');
+            }
+            document.getElementById('statCorrect').textContent = stats.correct;
+            document.getElementById('statWrong').textContent = stats.wrong;
+            document.getElementById('statStreak').textContent = stats.streak;
+        }
+
+        // =========================================================================
+        // FILTERING & NAVIGATION
+        // =========================================================================
+        function getFilteredWords() {
+            if (selectedUnit === 'all') return [...VOCAB_DATA];
+            return VOCAB_DATA.filter(item => item.unit === Number(selectedUnit));
+        }
+
+        function renderUnitSelector() {
+            const container = document.getElementById('unitSelector');
+            container.innerHTML = UNIT_LIST.map(u => {
+                const active = String(selectedUnit) === String(u.id);
+                return `
+                    <button type="button" onclick="selectUnit('${u.id}')"
+                        class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all border ${
+                            active
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                            : 'bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200'
+                        }">
+                        ${u.label}
+                    </button>
+                `;
+            }).join('');
+            document.getElementById('wordCountBadge').textContent = `Đang chọn: ${getFilteredWords().length} từ vựng`;
+        }
+
+        function selectUnit(unitId) {
+            selectedUnit = unitId;
+            renderUnitSelector();
+            refreshCurrentMode();
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                const isActive = btn.dataset.mode === mode;
+                if (isActive) {
+                    btn.className = 'mode-btn active flex items-center justify-center gap-2 p-3 rounded-xl font-extrabold text-sm transition-all shadow-md bg-gradient-to-r from-indigo-600 to-blue-600 text-white border-transparent' + (mode === 'match' ? ' col-span-2 sm:col-span-1' : '');
+                } else {
+                    btn.className = 'mode-btn flex items-center justify-center gap-2 p-3 rounded-xl font-bold text-sm transition-all shadow-sm bg-white hover:bg-indigo-50 text-slate-700 border-slate-200' + (btn.dataset.mode === 'match' ? ' col-span-2 sm:col-span-1' : '');
+                }
+            });
+            document.querySelectorAll('.mode-view').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`view-${mode}`).classList.remove('hidden');
+            refreshCurrentMode();
+        }
+
+        function refreshCurrentMode() {
+            if (currentMode === 'list') renderVocabList();
+            else if (currentMode === 'flashcard') initFlashcards();
+            else if (currentMode === 'dictation') initDictation();
+            else if (currentMode === 'quiz') initQuiz();
+            else if (currentMode === 'match') initMatchGame();
+        }
+
+        function escapeAttr(str) {
+            return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        // MODE 1: VOCAB LIST
+        function renderVocabList() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            let list = getFilteredWords();
+            if (query) {
+                list = list.filter(item =>
+                    item.word.toLowerCase().includes(query) ||
+                    item.meaning.toLowerCase().includes(query) ||
+                    item.ipa.toLowerCase().includes(query)
+                );
+            }
+            const tbody = document.getElementById('vocabTableBody');
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 font-semibold">Không tìm thấy từ vựng phù hợp.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map(item => `
+                <tr class="hover:bg-indigo-50/50 transition-colors">
+                    <td class="py-3 px-4 text-center">
+                        <button type="button" onclick="speakWord('${escapeAttr(item.word)}')" title="Nghe phát âm (en-GB)"
+                            class="w-9 h-9 rounded-full bg-indigo-100 hover:bg-indigo-600 text-indigo-600 hover:text-white inline-flex items-center justify-center transition">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </td>
+                    <td class="py-3 px-4 font-extrabold text-slate-800 text-base">
+                        ${item.word}
+                        <span class="sm:hidden inline-block ml-1 text-xs font-semibold text-indigo-600">${item.pos}</span>
+                    </td>
+                    <td class="py-3 px-4 hidden sm:table-cell">
+                        <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold">${item.pos}</span>
+                    </td>
+                    <td class="py-3 px-4 font-mono text-indigo-600 text-xs sm:text-sm">${item.ipa}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-700">${item.meaning}</td>
+                    <td class="py-3 px-4 hidden md:table-cell text-center">
+                        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold">Unit ${item.unit}</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // MODE 2: 3D FLASHCARD
+        function initFlashcards() {
+            fcDeck = getFilteredWords();
+            fcIndex = 0;
+            fcFlipped = false;
+            updateFlashcardUI(false);
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function shuffleFlashcards() {
+            fcDeck = shuffleArray(fcDeck);
+            fcIndex = 0; fcFlipped = false;
+            updateFlashcardUI(true);
+        }
+
+        function updateFlashcardUI(autoSpeak = false) {
+            if (fcDeck.length === 0) return;
+            const item = fcDeck[fcIndex];
+            const inner = document.getElementById('fcInner');
+            if (fcFlipped) inner.classList.add('rotate-y-180');
+            else inner.classList.remove('rotate-y-180');
+
+            document.getElementById('fcCounter').textContent = `Thẻ ${fcIndex + 1} / ${fcDeck.length}`;
+            document.getElementById('fcUnitBadge').textContent = `Unit ${item.unit}`;
+            document.getElementById('fcWord').textContent = item.word;
+            document.getElementById('fcIpa').textContent = item.ipa;
+            document.getElementById('fcPosBadge').textContent = item.pos;
+            document.getElementById('fcMeaning').textContent = item.meaning;
+            document.getElementById('fcWordBack').textContent = item.word;
+            document.getElementById('fcIpaBack').textContent = item.ipa;
+
+            if (autoSpeak && document.getElementById('fcAutoAudio').checked) speakWord(item.word);
+        }
+
+        function flipFlashcard() { fcFlipped = !fcFlipped; updateFlashcardUI(true); }
+        function nextFlashcard() { fcIndex = (fcIndex + 1) % fcDeck.length; fcFlipped = false; updateFlashcardUI(true); }
+        function prevFlashcard() { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; updateFlashcardUI(true); }
+        function speakCurrentFlashcard() { if (fcDeck[fcIndex]) speakWord(fcDeck[fcIndex].word); }
+
+        document.addEventListener('keydown', (e) => {
+            if (currentMode !== 'flashcard' || document.activeElement.tagName === 'INPUT') return;
+            if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+            else if (e.code === 'ArrowRight') nextFlashcard();
+            else if (e.code === 'ArrowLeft') prevFlashcard();
+        });
+
+        // MODE 3: DICTATION (with Quay lại & Tiếp)
+        function initDictation() {
+            dicDeck = shuffleArray(getFilteredWords());
+            dicIndex = 0;
+            loadDictationWord(true);
+        }
+
+        function loadDictationWord(autoPlay = true) {
+            if (dicDeck.length === 0) return;
+            const item = dicDeck[dicIndex];
+            dicMustRetype = false; dicSolved = false;
+
+            document.getElementById('dicProgress').textContent = `Từ ${dicIndex + 1} / ${dicDeck.length}`;
+            document.getElementById('dicMeaning').textContent = item.meaning;
+            document.getElementById('dicPos').textContent = item.pos;
+
+            const input = document.getElementById('dicInput');
+            input.value = '';
+            input.disabled = false;
+            input.className = 'w-full px-4 py-3.5 text-lg sm:text-xl font-bold text-center rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 outline-none transition';
+            input.focus();
+
+            document.getElementById('dicFeedback').classList.add('hidden');
+            document.getElementById('dicSubmitBtn').classList.remove('hidden');
+
+            if (autoPlay) setTimeout(() => speakWord(item.word), 250);
+        }
+
+        function playDictationAudio() { if (dicDeck[dicIndex]) speakWord(dicDeck[dicIndex].word); }
+        function normalizeText(str) { return str.trim().toLowerCase().replace(/\s+/g, ' '); }
+
+        function isDictationMatch(userVal, targetWord) {
+            const u = normalizeText(userVal);
+            const variants = targetWord.split('/').flatMap(part => {
+                const p = part.trim();
+                return [
+                    normalizeText(p),
+                    normalizeText(p.replace(/[()]/g, '')),
+                    normalizeText(p.replace(/\([^)]*\)/g, ''))
+                ];
+            }).filter(Boolean);
+            return variants.includes(u) || u === normalizeText(targetWord);
+        }
+
+        function buildDiffHTML(userStr, targetStr) {
+            let html = '<div class="font-mono text-base tracking-wider mt-1.5">';
+            const maxLen = Math.max(userStr.length, targetStr.length);
+            for (let i = 0; i < maxLen; i++) {
+                const uChar = userStr[i] || '';
+                const tChar = targetStr[i] || '';
+                if (uChar.toLowerCase() === tChar.toLowerCase()) {
+                    html += `<span class="text-emerald-700 font-bold">${tChar === ' ' ? '&nbsp;' : tChar}</span>`;
+                } else {
+                    html += `<span class="bg-rose-200 text-rose-800 font-black px-0.5 rounded">${tChar === ' ' ? '_' : tChar}</span>`;
+                }
+            }
+            return html + '</div>';
+        }
+
+        function checkDictation(e) {
+            e.preventDefault();
+            if (dicSolved) { nextDictationWord(); return; }
+            const item = dicDeck[dicIndex];
+            const inputEl = document.getElementById('dicInput');
+            const userVal = inputEl.value;
+            if (!userVal.trim()) { inputEl.focus(); return; }
+
+            const fb = document.getElementById('dicFeedback');
+            fb.classList.remove('hidden');
+
+            if (isDictationMatch(userVal, item.word)) {
+                dicSolved = true;
+                if (!dicMustRetype) recordResult(true);
+                else { playSoundEffect(true); triggerFireworks('correct'); }
+                inputEl.disabled = true;
+                inputEl.className = 'w-full px-4 py-3.5 text-lg sm:text-xl font-bold text-center rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 outline-none';
+                fb.className = 'rounded-2xl p-4 text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 text-center';
+                fb.innerHTML = `<div class="text-base"><i class="fa-solid fa-circle-check mr-1"></i> Chính xác! <strong>${item.word}</strong> <span class="font-mono font-normal">${item.ipa}</span></div><div class="text-xs mt-1 text-emerald-700">Nhấn Enter hoặc nút "Tiếp" để sang từ tiếp theo.</div>`;
+                speakWord(item.word);
+                document.getElementById('dicSubmitBtn').classList.add('hidden');
+            } else {
+                recordResult(false);
+                dicMustRetype = true;
+                inputEl.className = 'w-full px-4 py-3.5 text-lg sm:text-xl font-bold text-center rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 outline-none';
+                fb.className = 'rounded-2xl p-4 text-sm bg-rose-50 text-rose-800 border border-rose-200 text-center';
+                fb.innerHTML = `<div class="font-extrabold text-rose-700"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Chưa chính xác! Hãy gõ lại từ đúng để ghi nhớ nhé:</div><div class="mt-1">Đáp án chuẩn: <strong class="text-indigo-700 text-base">${item.word}</strong> <span class="font-mono text-xs text-slate-500">${item.ipa}</span></div>${buildDiffHTML(userVal.trim(), cleanForSpeech(item.word))}`;
+                speakWord(item.word);
+                inputEl.value = '';
+                inputEl.focus();
+            }
+        }
+
+        function showDictationHint() {
+            const item = dicDeck[dicIndex];
+            const target = cleanForSpeech(item.word);
+            const inputEl = document.getElementById('dicInput');
+            if (inputEl.value.length < target.length) inputEl.value = target.slice(0, inputEl.value.length + 1);
+            inputEl.focus();
+        }
+
+        function prevDictationWord() {
+            dicIndex = (dicIndex - 1 + dicDeck.length) % dicDeck.length;
+            loadDictationWord(true);
+        }
+
+        function nextDictationWord() {
+            dicIndex = (dicIndex + 1) % dicDeck.length;
+            loadDictationWord(true);
+        }
+
+        // MODE 4: MULTIPLE CHOICE (with Quay lại & Tiếp)
+        function initQuiz() {
+            quizHistory = [];
+            quizPos = -1;
+            nextQuizQuestion();
+        }
+
+        function createQuizEntry() {
+            const pool = getFilteredWords();
+            const target = pool[Math.floor(Math.random() * pool.length)];
+            const distractorPool = shuffleArray(VOCAB_DATA.filter(w => w.word !== target.word));
+            const options = shuffleArray([target, ...distractorPool.slice(0, 3)]);
+            const dirSetting = document.getElementById('quizDirection').value;
+            const isEnToVi = dirSetting === 'en-vi' ? true : (dirSetting === 'vi-en' ? false : Math.random() > 0.5);
+            return { target, options, isEnToVi, answered: false, chosenWord: null };
+        }
+
+        function renderQuizEntry() {
+            const entry = quizHistory[quizPos];
+            if (!entry) return;
+            quizCurrentItem = entry.target;
+            quizAnswered = entry.answered;
+
+            document.getElementById('quizCounter').textContent = `Câu ${quizPos + 1}`;
+            document.getElementById('quizPrevBtn').disabled = quizPos <= 0;
+
+            const labelEl = document.getElementById('quizPromptLabel');
+            const qTextEl = document.getElementById('quizQuestionText');
+            const subEl = document.getElementById('quizSubText');
+            const audioBtn = document.getElementById('quizAudioBtn');
+
+            if (entry.isEnToVi) {
+                labelEl.textContent = 'Chọn nghĩa tiếng Việt đúng của từ:';
+                qTextEl.textContent = entry.target.word;
+                subEl.textContent = `${entry.target.pos} • ${entry.target.ipa}`;
+                audioBtn.classList.remove('hidden');
+                if (!entry.answered) speakWord(entry.target.word);
+            } else {
+                labelEl.textContent = 'Từ tiếng Anh nào có nghĩa sau đây?';
+                qTextEl.textContent = entry.target.meaning;
+                subEl.textContent = `Loại từ: ${entry.target.pos}`;
+                audioBtn.classList.add('hidden');
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const grid = document.getElementById('quizOptionsGrid');
+            grid.innerHTML = entry.options.map((opt, idx) => {
+                const displayTxt = entry.isEnToVi ? opt.meaning : opt.word;
+                const isCorrectOpt = opt.word === entry.target.word;
+                let btnClass = 'quiz-opt-btn text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/60 bg-white transition-all flex items-center gap-3 shadow-sm active:scale-[0.99]';
+                if (entry.answered) {
+                    if (isCorrectOpt) btnClass = 'quiz-opt-btn text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 flex items-center gap-3 shadow-md';
+                    else if (entry.chosenWord === opt.word) btnClass = 'quiz-opt-btn text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-100 text-rose-900 flex items-center gap-3 shadow-md';
+                }
+                return `
+                    <button type="button" ${entry.answered ? 'disabled' : ''} onclick="handleQuizChoice('${escapeAttr(opt.word)}')"
+                        class="${btnClass}">
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+                        <span class="font-bold text-slate-800 text-sm sm:text-base">${displayTxt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const fb = document.getElementById('quizFeedback');
+            if (entry.answered) {
+                const ok = entry.chosenWord === entry.target.word;
+                fb.classList.remove('hidden');
+                fb.className = ok
+                    ? 'rounded-2xl p-3.5 text-sm font-extrabold text-center mb-4 bg-emerald-100 text-emerald-800 border border-emerald-200'
+                    : 'rounded-2xl p-3.5 text-sm font-extrabold text-center mb-4 bg-rose-100 text-rose-800 border border-rose-200';
+                fb.innerHTML = ok
+                    ? `<i class="fa-solid fa-check-circle mr-1"></i> Tuyệt vời! <strong>${entry.target.word}</strong> (${entry.target.ipa}) = ${entry.target.meaning}`
+                    : `<i class="fa-solid fa-circle-xmark mr-1"></i> Sai rồi! Đáp án đúng: <strong>${entry.target.word}</strong> (${entry.target.ipa}) = ${entry.target.meaning}`;
+            } else {
+                fb.classList.add('hidden');
+            }
+        }
+
+        function speakQuizWord() { if (quizCurrentItem) speakWord(quizCurrentItem.word); }
+
+        function handleQuizChoice(chosenWord) {
+            const entry = quizHistory[quizPos];
+            if (!entry || entry.answered) return;
+            entry.answered = true;
+            entry.chosenWord = chosenWord;
+            const isCorrect = chosenWord === entry.target.word;
+            recordResult(isCorrect);
+            speakWord(entry.target.word);
+            renderQuizEntry();
+        }
+
+        function prevQuizQuestion() {
+            if (quizPos > 0) {
+                quizPos--;
+                renderQuizEntry();
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (quizPos < quizHistory.length - 1) {
+                quizPos++;
+            } else {
+                quizHistory.push(createQuizEntry());
+                quizPos = quizHistory.length - 1;
+            }
+            renderQuizEntry();
+        }
+
+        // MODE 5: MATCH GAME
+        function initMatchGame() {
+            clearInterval(matchTimerInterval);
+            matchSelected = []; matchMatchedPairs = 0;
+            document.getElementById('matchCompleteBanner').classList.add('hidden');
+            const grid = document.getElementById('matchGrid');
+            grid.classList.remove('hidden');
+
+            const pool = shuffleArray(getFilteredWords());
+            const chosen = pool.slice(0, Math.min(6, pool.length));
+            matchTotalPairs = chosen.length;
+
+            let cards = [];
+            chosen.forEach((item, idx) => {
+                cards.push({ pairId: idx, type: 'en', text: item.word, word: item.word });
+                cards.push({ pairId: idx, type: 'vi', text: item.meaning, word: item.word });
+            });
+            cards = shuffleArray(cards);
+
+            grid.innerHTML = cards.map((card) => `
+                <button type="button" onclick="selectMatchCard(this)" data-pair="${card.pairId}" data-type="${card.type}" data-word="${card.word.replace(/"/g, '&quot;')}"
+                    class="match-card min-h-[84px] sm:min-h-[96px] p-3 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-400 font-bold text-xs sm:text-sm text-slate-800 flex items-center justify-center text-center shadow-sm transition-all cursor-pointer">
+                    ${card.text}
+                </button>
+            `).join('');
+
+            matchStartTime = performance.now();
+            matchTimerInterval = setInterval(() => {
+                document.getElementById('matchTimer').textContent = `${((performance.now() - matchStartTime) / 1000).toFixed(1)}s`;
+            }, 100);
+        }
+
+        function selectMatchCard(el) {
+            if (el.classList.contains('card-matched') || matchSelected.includes(el) || matchSelected.length >= 2) return;
+            if (el.dataset.type === 'en') speakWord(el.dataset.word);
+
+            el.classList.remove('border-slate-200', 'bg-slate-50/70');
+            el.classList.add('border-indigo-600', 'bg-indigo-100', 'text-indigo-900', 'scale-[1.03]');
+            matchSelected.push(el);
+
+            if (matchSelected.length === 2) {
+                const [first, second] = matchSelected;
+                const isMatch = first.dataset.pair === second.dataset.pair && first.dataset.type !== second.dataset.type;
+                if (isMatch) {
+                    recordResult(true);
+                    setTimeout(() => {
+                        first.classList.add('card-matched'); second.classList.add('card-matched');
+                        matchSelected = []; matchMatchedPairs++;
+                        if (matchMatchedPairs === matchTotalPairs) {
+                            clearInterval(matchTimerInterval);
+                            const finalStr = document.getElementById('matchTimer').textContent;
+                            if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                            setTimeout(() => {
+                                document.getElementById('matchGrid').classList.add('hidden');
+                                document.getElementById('matchFinalTime').textContent = `Thời gian hoàn thành: ${finalStr}`;
+                                document.getElementById('matchCompleteBanner').classList.remove('hidden');
+                            }, 450);
+                        }
+                    }, 180);
+                } else {
+                    recordResult(false);
+                    first.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                    second.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                    setTimeout(() => {
+                        [first, second].forEach(c => {
+                            c.className = 'match-card min-h-[84px] sm:min-h-[96px] p-3 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-400 font-bold text-xs sm:text-sm text-slate-800 flex items-center justify-center text-center shadow-sm transition-all cursor-pointer';
+                        });
+                        matchSelected = [];
+                    }, 550);
+                }
+            }
+        }
+
+        window.onload = function () {
+            renderUnitSelector();
+            switchMode('list');
+        };
+    </script>
+</body>
+</html>
