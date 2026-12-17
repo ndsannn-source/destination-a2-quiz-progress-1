@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiếng Anh 6 - Đề Kiểm Tra Cuối HK1 (Test 3) | Tiếng Anh Ms Tuyết</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons & Effects -->
+  <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f0fdf4 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .hl-yellow { background-color: #fef08a !important; color: #854d0e; border-radius: 3px; padding: 1px 3px; }
+    .hl-green  { background-color: #bbf7d0 !important; color: #166534; border-radius: 3px; padding: 1px 3px; }
+    .hl-pink   { background-color: #fbcfe8 !important; color: #9d174d; border-radius: 3px; padding: 1px 3px; }
+    .hl-blue   { background-color: #bae6fd !important; color: #1e3a8a; border-radius: 3px; padding: 1px 3px; }
+
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .option-card:hover {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .option-card.selected {
+      border-color: #2563eb !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 1.5px #2563eb;
+      font-weight: 600;
+    }
+
+    .q-correct { border-color: #10b981 !important; background-color: #f0fdf4 !important; }
+    .q-wrong { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+    .q-answered-exam { border-color: #3b82f6 !important; background-color: #f8fafc !important; }
+    .opt-correct {
+      background-color: #dcfce7 !important;
+      border-color: #10b981 !important;
+      color: #14532d !important;
+      font-weight: 700;
+    }
+    .opt-wrong-selected {
+      background-color: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #7f1d1d !important;
+      text-decoration: line-through;
+    }
+
+    .corner-ribbon {
+      position: fixed;
+      top: 24px;
+      right: -55px;
+      transform: rotate(45deg);
+      z-index: 60;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .passage-box { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-8px, -3px); }
+      30% { transform: translate(8px, 3px); }
+      45% { transform: translate(-6px, 2px); }
+      60% { transform: translate(6px, -2px); }
+      75% { transform: translate(-4px, 1px); }
+    }
+    .shake-effect { animation: screenShake 0.45s ease-in-out; }
+
+    @keyframes xxxPop {
+      0% { opacity: 0; transform: scale(0.5); }
+      20% { opacity: 1; transform: scale(1.12); }
+      75% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.88); }
+    }
+    .xxx-animate { animation: xxxPop 0.85s ease-out forwards; }
+
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .timer-danger { animation: pulseWarn 1s infinite; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-28 selection:bg-amber-200">
+
+  <!-- WATERMARK CORNER BADGE: TIẾNG ANH MS TUYẾT -->
+  <div class="corner-ribbon pointer-events-none hidden lg:block">
+    <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white font-extrabold text-xs py-1.5 px-16 text-center tracking-wider shadow-lg border-y border-white/30">
+      Tiếng Anh Ms Tuyết
+    </div>
+  </div>
+
+  <!-- Floating Mobile Brand Tag -->
+  <div class="fixed top-20 right-2 z-30 lg:hidden pointer-events-none">
+    <div class="bg-emerald-600/95 backdrop-blur text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-md border border-white/40 flex items-center gap-1">
+      <i data-lucide="sparkles" class="w-3 h-3 text-yellow-300"></i>
+      Tiếng Anh Ms Tuyết
+    </div>
+  </div>
+
+  <!-- DRAMATIC XXX WRONG OVERLAY -->
+  <div id="xxxOverlay" class="fixed inset-0 z-[9998] pointer-events-none hidden items-center justify-center bg-rose-600/15 backdrop-blur-[1px]">
+    <div id="xxxBox" class="bg-white/95 border-4 border-rose-500 rounded-3xl px-8 py-5 shadow-2xl text-center">
+      <div class="text-4xl sm:text-6xl font-black tracking-widest text-rose-600 drop-shadow-sm">✕ ✕ ✕</div>
+      <div class="text-xs sm:text-sm font-extrabold text-rose-700 uppercase tracking-wider mt-1">Chưa chính xác! Xem giải thích nhé</div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-md shadow-blue-200 flex-shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-lg font-bold text-slate-900 leading-tight font-heading">Tiếng Anh 6 • Cuối HK1</h1>
+            <span class="text-[10px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">Test 3 • 40 Câu</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Global Success • Có file nghe</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <div id="timerBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono font-extrabold text-xs sm:text-sm shadow-sm">
+          <i data-lucide="timer" class="w-4 h-4 text-indigo-600"></i>
+          <span id="timerDisplay">45:00</span>
+        </div>
+
+        <div id="modeSwitchContainer" class="flex items-center bg-slate-100 border border-slate-200 rounded-xl p-1 gap-1">
+          <button type="button" id="btnModePractice" onclick="setQuizMode('practice')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-white text-blue-700 shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Luyện tập</span>
+          </button>
+          <button type="button" id="btnModeExam" onclick="setQuizMode('exam')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-600 hover:text-slate-900">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Kiểm tra thật</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="gradeQuiz(false)" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-blue-200 hover:shadow-blue-300 transition flex items-center gap-1.5 active:scale-95">
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          <span>Nộp bài</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="w-full bg-slate-100 h-1.5 overflow-hidden">
+      <div id="topProgressBar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Sticky Highlight Toolbar -->
+  <div class="sticky top-[58px] sm:top-[64px] z-30 bg-white/92 backdrop-blur-md border-b border-slate-200 shadow-sm py-2 px-4 transition-all overflow-x-auto">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm min-w-max">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-700 flex items-center gap-1.5 text-xs sm:text-sm">
+          <i data-lucide="highlighter" class="w-4 h-4 text-amber-500"></i> Bút Highlight:
+        </span>
+        <button type="button" onmousedown="event.preventDefault(); setHighlightColor('yellow')" onclick="setHighlightColor('yellow')" id="hl-color-yellow" class="w-6 h-6 rounded-full bg-yellow-300 ring-2 ring-offset-1 ring-blue-600 scale-110 shadow-sm transition" title="Bút vàng"></button>
+        <button type="button" onmousedown="event.preventDefault(); setHighlightColor('green')" onclick="setHighlightColor('green')" id="hl-color-green" class="w-6 h-6 rounded-full bg-green-300 border border-transparent shadow-sm transition" title="Bút xanh lá"></button>
+        <button type="button" onmousedown="event.preventDefault(); setHighlightColor('pink')" onclick="setHighlightColor('pink')" id="hl-color-pink" class="w-6 h-6 rounded-full bg-pink-300 border border-transparent shadow-sm transition" title="Bút hồng"></button>
+        <button type="button" onmousedown="event.preventDefault(); setHighlightColor('blue')" onclick="setHighlightColor('blue')" id="hl-color-blue" class="w-6 h-6 rounded-full bg-sky-300 border border-transparent shadow-sm transition" title="Bút xanh dương"></button>
+
+        <button type="button" onmousedown="event.preventDefault(); applyHighlightToSelection()" ontouchstart="event.preventDefault(); applyHighlightToSelection()" class="ml-2 px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg shadow transition flex items-center gap-1">
+          <i data-lucide="paintbrush" class="w-3.5 h-3.5"></i> Bôi đoạn chọn
+        </button>
+        <button type="button" onclick="clearHighlights()" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 border rounded-lg transition flex items-center gap-1">
+          <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="appContainer" class="max-w-4xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- Banner thương hiệu lớp học Tiếng Anh Ms. Tuyết -->
+    <div class="bg-gradient-to-r from-blue-500 via-indigo-600 to-sky-500 text-white rounded-3xl p-5 md:p-6 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 border border-blue-300">
+      <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+      <div class="space-y-1 text-center md:text-left z-10">
+        <div class="inline-flex items-center gap-1.5 bg-amber-400/90 text-indigo-950 font-black text-[11px] px-3 py-0.5 rounded-full uppercase tracking-wider mb-1">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> TRUNG TÂM &amp; LỚP HỌC CHẤT LƯỢNG CAO
+        </div>
+        <h2 class="text-xl md:text-2xl font-black text-white font-heading">
+          LỚP HỌC TIẾNG ANH MS. TUYẾT
+        </h2>
+        <p class="text-xs md:text-sm text-blue-100 font-medium">
+          Chuyên đào tạo: <b>Tiếng Anh nền tảng 1-12</b>, Luyện thi Chuyển cấp, Ôn thi Đại Học &amp; Luyện thi chứng chỉ <b>VSTEP - TOEIC</b>.
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-2 shrink-0 z-10">
+        <div class="text-center px-3.5 py-2 bg-white/15 backdrop-blur-md rounded-2xl border border-white/20">
+          <span class="block text-amber-300 font-black text-xs uppercase">CAM KẾT</span>
+          <span class="text-xs font-semibold text-white">Vững kiến thức</span>
+        </div>
+        <div class="text-center px-3.5 py-2 bg-white/15 backdrop-blur-md rounded-2xl border border-white/20">
+          <span class="block text-amber-300 font-black text-xs uppercase">MỤC TIÊU</span>
+          <span class="text-xs font-semibold text-white">Điểm 9+ &amp; Đạt Target</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hướng dẫn nhanh -->
+    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-sm text-blue-900 flex items-start gap-3">
+      <i data-lucide="info" class="w-5 h-5 text-blue-600 mt-0.5 shrink-0"></i>
+      <div>
+        <p class="font-bold">Hướng dẫn làm bài:</p>
+        <ul class="list-disc list-inside text-xs md:text-sm text-blue-800 space-y-1 mt-1">
+          <li>Phần <b>Nghe hiểu (Listening)</b> có sẵn loa đọc chuẩn Anh-Anh (chọn được tốc độ 0.85x / 0.95x / 1.0x). Transcript sẽ tự mở sau khi làm xong!</li>
+          <li>Bôi đen từ khóa rồi nhấn <b>"Bôi đoạn chọn"</b> trên thanh bút Highlight để đánh dấu. Làm đúng tung pháo hoa, làm sai báo <b>✕ ✕ ✕</b> kèm lời giải chi tiết.</li>
+          <li>Bấm <b>"Nộp bài &amp; Chấm điểm"</b> để xem điểm thang 10, số câu đã làm và toàn bộ đáp án chi tiết.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tiêu đề đề thi -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold shadow-inner">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </span>
+          <h2 id="current-test-title" class="text-lg md:text-xl font-bold text-blue-900 font-heading">
+            ĐỀ KIỂM TRA CUỐI HỌC KÌ I – TIẾNG ANH 6 GLOBAL SUCCESS (TEST 3)
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="modeStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-xs font-bold text-blue-700 border border-blue-400/30">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Chế độ: Luyện tập
+          </div>
+        </div>
+      </div>
+      <p class="text-slate-500 text-xs md:text-sm mt-3">Đề thi trọn vẹn <strong>40 câu hỏi</strong> có <strong>File nghe tích hợp</strong>: Nghe hiểu, Phát âm, Trọng âm, Ngữ pháp – Từ vựng, Chia dạng từ, Đọc điền từ, Sắp xếp hội thoại, Đọc hiểu Đón Năm Mới ở Nhật – Scotland – Tây Ban Nha, Hoàn thành hội thoại, Sắp xếp câu và Viết lại câu.</p>
+
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="flex items-center gap-2 text-xs font-bold text-blue-700 flex-shrink-0">
+          <i data-lucide="user-check" class="w-4 h-4"></i> Học sinh làm bài:
+        </div>
+        <input id="studentNameInput" type="text" placeholder="Nhập họ và tên của em (VD: Nguyễn Minh Anh - 6A1)..." class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-400 outline-none">
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500">
+        <span id="answeredCounterBadge" class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-blue-500"></i> Đã làm: 0 câu
+        </span>
+        <span id="liveScoreBadge" class="flex items-center gap-1.5 bg-blue-50 text-blue-600 px-2.5 py-1 rounded-lg font-bold border border-blue-200">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> Điểm hiện tại: 0.00 / 10
+        </span>
+        <span class="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg font-bold border border-indigo-200">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i> Thời gian: 45 phút
+        </span>
+      </div>
+    </div>
+
+    <!-- Exam Content Container -->
+    <div id="quizContainer" class="space-y-8"></div>
+
+    <!-- Submit Bottom Bar -->
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
+      <div class="text-center md:text-left">
+        <div class="inline-block px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-400 text-xs font-bold mb-2">
+          Biên soạn &amp; Giảng dạy: Tiếng Anh Ms Tuyết
+        </div>
+        <h4 class="text-xl font-bold flex items-center justify-center md:justify-start gap-2">
+          <i data-lucide="check-check" class="w-5 h-5 text-cyan-400"></i>
+          Hoàn thành bài kiểm tra?
+        </h4>
+        <p class="text-slate-300 text-sm mt-1 max-w-xl">
+          Bấm "Nộp bài &amp; Chấm điểm" để xem điểm thang 10, số câu đã làm, Transcript bài nghe và toàn bộ đáp án chi tiết.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-xl border border-slate-600 hover:bg-slate-800 font-semibold text-sm transition">
+          Làm lại từ đầu
+        </button>
+        <button type="button" onclick="gradeQuiz(false)" class="px-7 py-3 rounded-xl bg-gradient-to-r from-blue-500 via-indigo-600 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-bold text-sm shadow-lg shadow-blue-500/25 transition transform active:scale-95 flex items-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Nộp bài &amp; Chấm điểm</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESULT SUMMARY MODAL -->
+  <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative overflow-hidden">
+      <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-blue-500 via-indigo-600 to-emerald-500"></div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-3 shadow-inner">
+          <i data-lucide="trophy" class="w-8 h-8"></i>
+        </div>
+        <p id="modalStudentName" class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1"></p>
+        <h3 class="text-2xl font-black text-slate-900 font-heading">Kết quả bài làm</h3>
+        <p id="modalTimeUpNotice" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-1.5 mt-2">
+          ⏰ Đã hết thời gian làm bài! Hệ thống tự động nộp bài và chấm điểm.
+        </p>
+
+        <div class="my-5 bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-50 rounded-2xl p-5 border border-blue-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Điểm số (Thang 10)</div>
+          <div id="modalScore10" class="text-4xl sm:text-5xl font-black text-indigo-700 my-1">0.0 / 10</div>
+          <div id="modalPercent" class="text-sm font-bold text-blue-600">0% chính xác</div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 mb-5 text-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Đã làm</div>
+            <div id="modalAnsweredCount" class="text-lg font-black text-slate-800">0/0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-emerald-600 uppercase">Số câu đúng</div>
+            <div id="modalCorrectCount" class="text-lg font-black text-emerald-700">0/0</div>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-indigo-600 uppercase">Thời gian</div>
+            <div id="modalTimeUsed" class="text-lg font-black text-indigo-700">00:00</div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-left mb-6">
+          <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+            <i data-lucide="message-circle-heart" class="w-4 h-4 text-amber-600"></i> Nhận xét từ Ms. Tuyết:
+          </div>
+          <p id="modalFeedbackMsg" class="text-sm text-amber-950 font-medium leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button type="button" onclick="reviewDetailedAnswers()" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md transition">
+            Xem đáp án chi tiết
+          </button>
+          <button type="button" onclick="resetQuiz()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            Làm lại
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div id="toastNotice" class="fixed bottom-6 right-6 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700 items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMessage">Thông báo</span>
+  </div>
+
+  <script>
+    const EXAM_SECTIONS = [
+    {
+        "title": "PHẦN I: NGHE HIỂU (Questions 1 – 4)",
+        "subtitle": "Listen and circle the best answer A, B, C or D. You will listen TWICE.",
+        "audioTitle": "File nghe Test 3 – Anna talks about her best friend Mai",
+        "audioScript": "Hello everyone. I'm Anna, and this is my best friend, Mai. We met at a summer camp two years ago. Mai is tall and slim. She has long black hair and big brown eyes. She is very creative. She loves drawing, and she often makes cards for her friends. Mai is also kind and helpful. When I don't understand my maths homework, she always explains it to me. This weekend, we are going to the museum together because there is a new art exhibition. After that, we are having lunch at my house. My mum is cooking pizza for us. I'm really lucky to have a friend like Mai.",
+        "questions": [
+            {
+                "id": 1,
+                "type": "mcq",
+                "question": "Where did Anna and Mai meet?",
+                "options": {
+                    "A": "At school",
+                    "B": "At a summer camp",
+                    "C": "At a museum",
+                    "D": "At a birthday party"
+                },
+                "correct": "B",
+                "translation": "Anna và Mai gặp nhau ở đâu?",
+                "explanation": "Dựa vào câu: “We met at a summer camp two years ago.”"
+            },
+            {
+                "id": 2,
+                "type": "mcq",
+                "question": "What does Mai look like?",
+                "options": {
+                    "A": "She is short and has curly hair.",
+                    "B": "She has short hair and blue eyes.",
+                    "C": "She is tall and slim with long black hair.",
+                    "D": "She is fat and wears glasses."
+                },
+                "correct": "C",
+                "translation": "Ngoại hình của Mai như thế nào?",
+                "explanation": "Dựa vào câu: “Mai is tall and slim. She has long black hair and big brown eyes.”"
+            },
+            {
+                "id": 3,
+                "type": "mcq",
+                "question": "How does Mai help Anna?",
+                "options": {
+                    "A": "She explains maths homework to her.",
+                    "B": "She cooks lunch for her.",
+                    "C": "She teaches her to draw.",
+                    "D": "She makes cards for her mum."
+                },
+                "correct": "A",
+                "translation": "Mai giúp đỡ Anna như thế nào?",
+                "explanation": "Dựa vào câu: “When I don’t understand my maths homework, she always explains it to me.”"
+            },
+            {
+                "id": 4,
+                "type": "mcq",
+                "question": "Why are they going to the museum this weekend?",
+                "options": {
+                    "A": "Because it is free",
+                    "B": "Because Mai’s mum works there",
+                    "C": "Because they have a project",
+                    "D": "Because there is a new art exhibition"
+                },
+                "correct": "D",
+                "translation": "Tại sao họ đi bảo tàng vào cuối tuần này?",
+                "explanation": "Dựa vào câu: “we are going to the museum together because there is a new art exhibition.”"
+            }
+        ]
+    },
+    {
+        "title": "PHẦN II: PHÁT ÂM & TRỌNG ÂM (Questions 5 – 8)",
+        "subtitle": "Pronunciation (Q5–6) & Main Stress (Q7–8).",
+        "questions": [
+            {
+                "id": 5,
+                "type": "mcq",
+                "question": "Choose the word whose underlined part is pronounced differently:",
+                "options": {
+                    "A": "<u>b</u>ig",
+                    "B": "<u>b</u>rown",
+                    "C": "clim<u>b</u>",
+                    "D": "<u>b</u>ook"
+                },
+                "correct": "C",
+                "translation": "A. big /bɪɡ/ • B. brown /braʊn/ • C. climb /klaɪm/ (b câm) • D. book /bʊk/",
+                "explanation": "Chữ “b” trong “climb” là âm câm, ba từ còn lại đọc là /b/."
+            },
+            {
+                "id": 6,
+                "type": "mcq",
+                "question": "Choose the word whose underlined part is pronounced differently:",
+                "options": {
+                    "A": "fri<u>e</u>nd",
+                    "B": "h<u>ea</u>d",
+                    "C": "cr<u>ea</u>tive",
+                    "D": "br<u>ea</u>kfast"
+                },
+                "correct": "C",
+                "translation": "A. friend /frend/ • B. head /hed/ • C. creative /kriˈeɪtɪv/ • D. breakfast /ˈbrekfəst/",
+                "explanation": "Phần gạch chân trong “creative” đọc là /iːˈeɪ/, ba từ còn lại đọc là /e/."
+            },
+            {
+                "id": 7,
+                "type": "mcq",
+                "question": "Choose the word whose main stress is different:",
+                "options": {
+                    "A": "patient",
+                    "B": "careful",
+                    "C": "polite",
+                    "D": "clever"
+                },
+                "correct": "C",
+                "translation": "A. patient /ˈpeɪʃnt/ (1) • B. careful /ˈkeəfl/ (1) • C. polite /pəˈlaɪt/ (2) • D. clever /ˈklevə(r)/ (1)",
+                "explanation": "“polite” nhấn âm tiết 2, ba từ còn lại nhấn âm tiết 1."
+            },
+            {
+                "id": 8,
+                "type": "mcq",
+                "question": "Choose the word whose main stress is different:",
+                "options": {
+                    "A": "museum",
+                    "B": "cinema",
+                    "C": "pagoda",
+                    "D": "temple"
+                },
+                "correct": "A",
+                "translation": "A. museum /mjuˈziːəm/ (2) • B. cinema /ˈsɪnəmə/ (1) • C. pagoda /pəˈɡəʊdə/ (2) • D. temple /ˈtempl/ (1)",
+                "explanation": "Theo đáp án gốc của đề là A (museum /mjuˈziːəm/ nhấn âm 2; lưu ý pagoda cũng nhấn âm 2, học sinh ghi nhớ cách đọc chuẩn cả 4 từ)."
+            }
+        ]
+    },
+    {
+        "title": "PHẦN III: NGỮ PHÁP & TỪ VỰNG (Questions 9 – 12)",
+        "subtitle": "Choose the best option to complete each of the following sentences.",
+        "questions": [
+            {
+                "id": 9,
+                "type": "mcq",
+                "question": "______ your sister often help you with your homework?",
+                "options": {
+                    "A": "Do",
+                    "B": "Is",
+                    "C": "Does",
+                    "D": "Are"
+                },
+                "correct": "C",
+                "translation": "Chị gái bạn có thường giúp bạn làm bài tập không?",
+                "explanation": "Câu hỏi Hiện tại đơn với động từ thường “help” và chủ ngữ số ít “your sister” → Does."
+            },
+            {
+                "id": 10,
+                "type": "mcq",
+                "question": "I’m meeting my friends ______ Saturday morning.",
+                "options": {
+                    "A": "on",
+                    "B": "in",
+                    "C": "at",
+                    "D": "for"
+                },
+                "correct": "A",
+                "translation": "Tôi sẽ gặp bạn bè vào sáng thứ Bảy.",
+                "explanation": "on + ngày trong tuần / buổi của ngày cụ thể → on Saturday morning."
+            },
+            {
+                "id": 11,
+                "type": "mcq",
+                "question": "Your neighbourhood is ______ than mine. There are lots of parks.",
+                "options": {
+                    "A": "green",
+                    "B": "more green",
+                    "C": "greenest",
+                    "D": "greener"
+                },
+                "correct": "D",
+                "translation": "Khu phố của bạn xanh hơn khu của tôi. Có rất nhiều công viên.",
+                "explanation": "So sánh hơn tính từ ngắn: green → greener (+ than)."
+            },
+            {
+                "id": 12,
+                "type": "mcq",
+                "question": "There ______ some bread and two eggs on the table.",
+                "options": {
+                    "A": "is",
+                    "B": "are",
+                    "C": "be",
+                    "D": "am"
+                },
+                "correct": "A",
+                "translation": "Có một ít bánh mì và hai quả trứng trên bàn.",
+                "explanation": "Với “There is/are”, động từ chia theo danh từ đứng gần nhất: “some bread” (không đếm được) → is."
+            }
+        ]
+    },
+    {
+        "title": "PHẦN IV: CHIA DẠNG ĐÚNG CỦA TỪ (Questions 13 – 17)",
+        "subtitle": "Give the correct form of the word given to complete the sentences.",
+        "questions": [
+            {
+                "id": 13,
+                "type": "fill",
+                "question": "My friend Nam is very ______. He likes asking questions. <strong>(curiosity)</strong>",
+                "correct": "curious",
+                "accept": [
+                    "curious"
+                ],
+                "translation": "Bạn Nam của tôi rất tò mò. Cậu ấy thích đặt câu hỏi.",
+                "explanation": "Sau “very” cần tính từ → curious (tò mò)."
+            },
+            {
+                "id": 14,
+                "type": "fill",
+                "question": "Lan draws very well. She is a ______ girl. <strong>(create)</strong>",
+                "correct": "creative",
+                "accept": [
+                    "creative"
+                ],
+                "translation": "Lan vẽ rất đẹp. Bạn ấy là một cô gái sáng tạo.",
+                "explanation": "Trước danh từ “girl” cần tính từ → creative (sáng tạo)."
+            },
+            {
+                "id": 15,
+                "type": "fill",
+                "question": "My neighbourhood is ______ than it was ten years ago. <strong>(noisy)</strong>",
+                "correct": "noisier",
+                "accept": [
+                    "noisier"
+                ],
+                "translation": "Khu phố của tôi ồn ào hơn mười năm trước.",
+                "explanation": "Có “than” → so sánh hơn: noisy → noisier."
+            },
+            {
+                "id": 16,
+                "type": "fill",
+                "question": "Where are you? – I ______ in my room. <strong>(study)</strong>",
+                "correct": "am studying",
+                "accept": [
+                    "am studying",
+                    "'m studying"
+                ],
+                "translation": "Bạn đang ở đâu? – Mình đang học bài trong phòng.",
+                "explanation": "Hành động đang diễn ra lúc nói → Hiện tại tiếp diễn: am studying."
+            },
+            {
+                "id": 17,
+                "type": "fill",
+                "question": "There are many ______ old buildings in Hoi An. <strong>(history)</strong>",
+                "correct": "historic",
+                "accept": [
+                    "historic"
+                ],
+                "translation": "Có nhiều tòa nhà cổ mang giá trị lịch sử ở Hội An.",
+                "explanation": "Trước cụm danh từ “old buildings” cần tính từ → historic (có giá trị lịch sử)."
+            }
+        ]
+    },
+    {
+        "title": "PHẦN V: ĐỌC ĐIỀN TỪ (Questions 18 – 21)",
+        "subtitle": "Read the following text and use the words/ phrases given in the box to fill in the blanks.",
+        "wordBank": [
+            "bakery",
+            "railway station",
+            "square",
+            "cathedral"
+        ],
+        "passageHtml": "<p>I live in the centre of an old city. My neighbourhood is very busy but interesting. Every morning, I buy fresh bread at the <strong>(18) _____</strong> next to my house. Opposite my house, there is a large <strong>(19) _____</strong> with a fountain where old people do exercise. There is also a beautiful old <strong>(20) _____</strong>. People go there to pray on Sundays. If you want to travel to other cities by train, the <strong>(21) _____</strong> is only five minutes’ walk from here.</p>",
+        "questions": [
+            {
+                "id": 18,
+                "type": "fill",
+                "question": "Blank (18): I buy fresh bread at the _____ next to my house.",
+                "correct": "bakery",
+                "accept": [
+                    "bakery"
+                ],
+                "translation": "tiệm bánh mì.",
+                "explanation": "buy fresh bread → bakery."
+            },
+            {
+                "id": 19,
+                "type": "fill",
+                "question": "Blank (19): a large _____ with a fountain where old people do exercise.",
+                "correct": "square",
+                "accept": [
+                    "square"
+                ],
+                "translation": "quảng trường.",
+                "explanation": "Nơi có đài phun nước và người lớn tuổi tập thể dục → square."
+            },
+            {
+                "id": 20,
+                "type": "fill",
+                "question": "Blank (20): a beautiful old _____. People go there to pray on Sundays.",
+                "correct": "cathedral",
+                "accept": [
+                    "cathedral"
+                ],
+                "translation": "nhà thờ lớn.",
+                "explanation": "pray on Sundays → cathedral."
+            },
+            {
+                "id": 21,
+                "type": "fill",
+                "question": "Blank (21): travel to other cities by train, the _____ is only five minutes’ walk.",
+                "correct": "railway station",
+                "accept": [
+                    "railway station"
+                ],
+                "translation": "ga tàu hỏa.",
+                "explanation": "by train → railway station."
+            }
+        ]
+    },
+    {
+        "title": "PHẦN VI: SẮP XẾP HỘI THOẠI (Questions 22 – 23)",
+        "subtitle": "Mark the letter A, B, C or D to arrange the following sentences into a meaningful conversation.",
+        "questions": [
+            {
+                "id": 22,
+                "type": "mcq",
+                "question": "Arrange:<br>a. Phong: Sure. What time?<br>b. Nam: Do you want to come to my birthday party on Sunday?<br>c. Nam: At 4 p.m. See you then!",
+                "options": {
+                    "A": "a-b-c",
+                    "B": "b-c-a",
+                    "C": "b-a-c",
+                    "D": "c-b-a"
+                },
+                "correct": "C",
+                "translation": "b (Nam mời sinh nhật) → a (Phong đồng ý, hỏi mấy giờ) → c (Nam hẹn 4 giờ chiều).",
+                "explanation": "Thứ tự hợp lý là b-a-c → Đáp án C."
+            },
+            {
+                "id": 23,
+                "type": "mcq",
+                "question": "Arrange:<br>a. Mi: It’s in Ha Noi. It’s a big school with a swimming pool.<br>b. Mi: I’m Mi. I’m in grade 6 at Ban Mai School.<br>c. Tom: Hi, I’m Tom. What’s your name?",
+                "options": {
+                    "A": "c-b-a",
+                    "B": "b-c-a",
+                    "C": "a-b-c",
+                    "D": "c-a-b"
+                },
+                "correct": "A",
+                "translation": "c (Tom chào và hỏi tên) → b (Mi giới thiệu tên & trường) → a (Mi mô tả thêm về trường).",
+                "explanation": "Thứ tự hợp lý là c-b-a → Đáp án A."
+            }
+        ]
+    },
+    {
+        "title": "PHẦN VII: ĐỌC HIỂU ĐÚNG / SAI – ĐÓN NĂM MỚI (Questions 24 – 28)",
+        "subtitle": "Read the following passage and decide if the sentences are true (T) or false (F).",
+        "passageHtml": "<p>In many countries, people celebrate the New Year in different ways. In Japan, people celebrate on the first of January. Before the New Year, they clean their houses carefully. On New Year’s Eve, they eat soba noodles. People believe the long noodles bring a long life.</p><p>In Scotland, the New Year is called Hogmanay. People believe the first visitor after midnight brings luck for the whole year. The visitor often brings a small gift like bread or coal.</p><p>In Spain, people eat twelve grapes at midnight, one grape for every bell. They hope this will bring them luck for the twelve months of the new year.</p>",
+        "questions": [
+            {
+                "id": 24,
+                "type": "tf",
+                "question": "In Japan, people celebrate the New Year on the first of January.",
+                "correct": "T",
+                "translation": "Ở Nhật Bản, mọi người đón Năm Mới vào ngày mùng 1 tháng 1.",
+                "explanation": "Đúng (T) – Đoạn 1: “In Japan, people celebrate on the first of January.”"
+            },
+            {
+                "id": 25,
+                "type": "tf",
+                "question": "Japanese people eat soba noodles on New Year’s Day.",
+                "correct": "F",
+                "translation": "Người Nhật ăn mì soba vào ngày mùng 1 Năm Mới.",
+                "explanation": "Sai (F) – Đoạn 1 ghi ăn vào đêm giao thừa (“On New Year’s Eve”), không phải ngày đầu năm."
+            },
+            {
+                "id": 26,
+                "type": "tf",
+                "question": "In Scotland, the New Year is called Hogmanay.",
+                "correct": "T",
+                "translation": "Ở Scotland, Năm Mới được gọi là Hogmanay.",
+                "explanation": "Đúng (T) – Đoạn 2: “In Scotland, the New Year is called Hogmanay.”"
+            },
+            {
+                "id": 27,
+                "type": "tf",
+                "question": "The first visitor in Scotland often brings flowers.",
+                "correct": "F",
+                "translation": "Vị khách xông đất đầu tiên ở Scotland thường mang hoa.",
+                "explanation": "Sai (F) – Đoạn 2: “brings a small gift like bread or coal” (bánh mì hoặc than), không phải hoa."
+            },
+            {
+                "id": 28,
+                "type": "tf",
+                "question": "In Spain, people eat twelve grapes at midnight.",
+                "correct": "T",
+                "translation": "Ở Tây Ban Nha, mọi người ăn 12 quả nho lúc nửa đêm.",
+                "explanation": "Đúng (T) – Đoạn 3: “In Spain, people eat twelve grapes at midnight.”"
+            }
+        ]
+    },
+    {
+        "title": "PHẦN VIII: HOÀN THÀNH HỘI THOẠI (Questions 29 – 32)",
+        "subtitle": "Choose A–D to complete the following conversation.",
+        "passageHtml": "<div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3.5 mb-3 text-sm space-y-1\"><div><strong>A.</strong> I have maths, English and science.</div><div><strong>B.</strong> How’s your new school, Vy?</div><div><strong>C.</strong> Who is your form teacher?</div><div><strong>D.</strong> That sounds great!</div></div><p><strong>Mum:</strong> <strong>(29) ______</strong></p><p><strong>Vy:</strong> It’s great, Mum. The classrooms are big and there’s a nice library.</p><p><strong>Mum:</strong> What lessons do you have today?</p><p><strong>Vy:</strong> <strong>(30) ______</strong> I really like science.</p><p><strong>Mum:</strong> <strong>(31) ______</strong></p><p><strong>Vy:</strong> Mrs Hoa. She teaches us English. She’s very kind and friendly.</p><p><strong>Mum:</strong> <strong>(32) ______</strong> I’m happy for you.</p>",
+        "questions": [
+            {
+                "id": 29,
+                "type": "mcq",
+                "question": "Position (29):",
+                "options": {
+                    "A": "A",
+                    "B": "B",
+                    "C": "C",
+                    "D": "D"
+                },
+                "correct": "B",
+                "translation": "Trường mới của con thế nào hả Vy?",
+                "explanation": "Vy tả trường mới “It’s great, Mum...” → B."
+            },
+            {
+                "id": 30,
+                "type": "mcq",
+                "question": "Position (30):",
+                "options": {
+                    "A": "A",
+                    "B": "B",
+                    "C": "C",
+                    "D": "D"
+                },
+                "correct": "A",
+                "translation": "Con có môn Toán, Tiếng Anh và Khoa học ạ.",
+                "explanation": "Trả lời câu hỏi “What lessons do you have today?” → A."
+            },
+            {
+                "id": 31,
+                "type": "mcq",
+                "question": "Position (31):",
+                "options": {
+                    "A": "A",
+                    "B": "B",
+                    "C": "C",
+                    "D": "D"
+                },
+                "correct": "C",
+                "translation": "Ai là giáo viên chủ nhiệm của con?",
+                "explanation": "Vy đáp “Mrs Hoa. She teaches us English.” → C."
+            },
+            {
+                "id": 32,
+                "type": "mcq",
+                "question": "Position (32):",
+                "options": {
+                    "A": "A",
+                    "B": "B",
+                    "C": "C",
+                    "D": "D"
+                },
+                "correct": "D",
+                "translation": "Nghe tuyệt quá!",
+                "explanation": "Lời khen vui mừng nối tiếp “I’m happy for you.” → D."
+            }
+        ]
+    },
+    {
+        "title": "PHẦN IX: SẮP XẾP TỪ THÀNH CÂU (Questions 33 – 36)",
+        "subtitle": "Put these words and phrases in the correct order to make meaningful sentences.",
+        "questions": [
+            {
+                "id": 33,
+                "type": "rewrite",
+                "question": "has / My / friend / short / curly / hair / .",
+                "correct": "My friend has short curly hair.",
+                "accept": [
+                    "My friend has short curly hair."
+                ],
+                "translation": "Bạn của tôi có mái tóc ngắn xoăn.",
+                "explanation": "Trật tự tính từ tả tóc: kích thước (short) + hình dáng (curly) + hair."
+            },
+            {
+                "id": 34,
+                "type": "rewrite",
+                "question": "are / We / having / a / party / on / Saturday / .",
+                "correct": "We are having a party on Saturday.",
+                "accept": [
+                    "We are having a party on Saturday."
+                ],
+                "translation": "Chúng tôi sẽ tổ chức một bữa tiệc vào thứ Bảy.",
+                "explanation": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai gần."
+            },
+            {
+                "id": 35,
+                "type": "rewrite",
+                "question": "never / Phong / late / is / for / school / .",
+                "correct": "Phong is never late for school.",
+                "accept": [
+                    "Phong is never late for school."
+                ],
+                "translation": "Phong không bao giờ đi học muộn.",
+                "explanation": "Trạng từ tần suất “never” đứng sau động từ “is”."
+            },
+            {
+                "id": 36,
+                "type": "rewrite",
+                "question": "the / cinema / is / opposite / The / bakery / .",
+                "correct": "The cinema is opposite the bakery.",
+                "accept": [
+                    "The cinema is opposite the bakery.",
+                    "The bakery is opposite the cinema."
+                ],
+                "translation": "Rạp chiếu phim ở đối diện tiệm bánh.",
+                "explanation": "Giới từ chỉ vị trí: opposite (đối diện)."
+            }
+        ]
+    },
+    {
+        "title": "PHẦN X: VIẾT LẠI CÂU ĐỒNG NGHĨA (Questions 37 – 40)",
+        "subtitle": "Rewrite the sentence so that it is closest in meaning to the original one.",
+        "questions": [
+            {
+                "id": 37,
+                "type": "rewrite",
+                "question": "Lan is shorter than Mai.<br><span class=\"text-blue-700 font-semibold\">→ Mai ...</span>",
+                "correct": "Mai is taller than Lan.",
+                "accept": [
+                    "Mai is taller than Lan.",
+                    "is taller than Lan."
+                ],
+                "translation": "Mai cao hơn Lan.",
+                "explanation": "Đảo chủ ngữ, dùng tính từ trái nghĩa: shorter ↔ taller."
+            },
+            {
+                "id": 38,
+                "type": "rewrite",
+                "question": "My friend has a round face.<br><span class=\"text-blue-700 font-semibold\">→ My friend’s face ...</span>",
+                "correct": "My friend's face is round.",
+                "accept": [
+                    "My friend's face is round.",
+                    "is round."
+                ],
+                "translation": "Khuôn mặt bạn tôi tròn.",
+                "explanation": "S + has + a + adj + N ↔ S’s + N + is + adj."
+            },
+            {
+                "id": 39,
+                "type": "rewrite",
+                "question": "How about going to the museum this Sunday?<br><span class=\"text-blue-700 font-semibold\">→ Let’s ...</span>",
+                "correct": "Let's go to the museum this Sunday.",
+                "accept": [
+                    "Let's go to the museum this Sunday.",
+                    "go to the museum this Sunday."
+                ],
+                "translation": "Hãy đi bảo tàng vào Chủ Nhật này nhé.",
+                "explanation": "How about + V-ing? = Let’s + V-inf."
+            },
+            {
+                "id": 40,
+                "type": "rewrite",
+                "question": "There are many old buildings in Hoi An.<br><span class=\"text-blue-700 font-semibold\">→ Hoi An ...</span>",
+                "correct": "Hoi An has many old buildings.",
+                "accept": [
+                    "Hoi An has many old buildings.",
+                    "has many old buildings."
+                ],
+                "translation": "Hội An có rất nhiều tòa nhà cổ.",
+                "explanation": "There are + N + in + nơi chốn = Nơi chốn + has + N."
+            }
+        ]
+    }
+];
+    const ALL_QUESTIONS = EXAM_SECTIONS.flatMap(sec => sec.questions);
+    const SCORED_QUESTIONS = ALL_QUESTIONS.filter(q => q.type !== 'essay');
+
+    const TOTAL_TIME_SECONDS = 45 * 60;
+    let remainingSeconds = TOTAL_TIME_SECONDS;
+    let timerInterval = null;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isLockedExamUrl = urlParams.get('mode') === 'exam';
+    let quizMode = isLockedExamUrl ? 'exam' : 'practice';
+    let isSubmitted = false;
+    let userAnswers = {};
+    let checkedQuestions = {};
+    let currentHighlightColor = 'yellow';
+    let savedSelectionRange = null;
+    let audioPlayCounts = {};
+
+    document.addEventListener('selectionchange', () => {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed && sel.toString().trim()) {
+        const range = sel.getRangeAt(0);
+        const container = document.getElementById('appContainer');
+        if (container && container.contains(range.commonAncestorContainer)) {
+          savedSelectionRange = range.cloneRange();
+        }
+      }
+    });
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playFeedbackSound(isCorrect) {
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        if (isCorrect) {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.2, now + idx * 0.06 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.3);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.32);
+          });
+        } else {
+          [210, 155].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + idx * 0.14 + 0.22);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.24);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.14); osc.stop(now + idx * 0.14 + 0.25);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function triggerCorrectCelebration() {
+      playFeedbackSound(true);
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 55, spread: 70, origin: { y: 0.65 } });
+        setTimeout(() => confetti({ particleCount: 35, angle: 60, spread: 55, origin: { x: 0.1, y: 0.65 } }), 120);
+        setTimeout(() => confetti({ particleCount: 35, angle: 120, spread: 55, origin: { x: 0.9, y: 0.65 } }), 120);
+      }
+    }
+
+    function triggerWrongXXX() {
+      playFeedbackSound(false);
+      const appEl = document.getElementById('appContainer');
+      appEl.classList.remove('shake-effect');
+      void appEl.offsetWidth;
+      appEl.classList.add('shake-effect');
+
+      const overlay = document.getElementById('xxxOverlay');
+      const box = document.getElementById('xxxBox');
+      overlay.classList.remove('hidden'); overlay.classList.add('flex');
+      box.classList.remove('xxx-animate'); void box.offsetWidth; box.classList.add('xxx-animate');
+
+      clearTimeout(window._xxxTimer);
+      window._xxxTimer = setTimeout(() => {
+        overlay.classList.add('hidden'); overlay.classList.remove('flex');
+      }, 850);
+    }
+
+    // Built-in Listening Audio Player (Web Speech API en-GB)
+    function playListeningScript(secIdx) {
+      const sec = EXAM_SECTIONS[secIdx];
+      if (!sec || !sec.audioScript) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ phát giọng nói.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const rateSel = document.getElementById(`audio-rate-${secIdx}`);
+      const rate = rateSel ? parseFloat(rateSel.value) : 0.92;
+      const utter = new SpeechSynthesisUtterance(sec.audioScript);
+      utter.lang = 'en-GB';
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const gb = voices.find(v => v.lang === 'en-GB' && v.name.includes('Google')) ||
+                 voices.find(v => v.lang === 'en-GB' && /Libby|Sonia|George|Hazel|Daniel/i.test(v.name)) ||
+                 voices.find(v => v.lang === 'en-GB') ||
+                 voices.find(v => v.lang.startsWith('en-'));
+      if (gb) utter.voice = gb;
+      audioPlayCounts[secIdx] = (audioPlayCounts[secIdx] || 0) + 1;
+      const countEl = document.getElementById(`audio-count-${secIdx}`);
+      if (countEl) countEl.textContent = `Đã nghe: ${audioPlayCounts[secIdx]} lần`;
+      window.speechSynthesis.speak(utter);
+      showToast(`🔊 Đang phát bài nghe (tốc độ ${rate}x)...`);
+    }
+
+    function stopListeningScript() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const badge = document.getElementById('timerBadge');
+      display.textContent = formatTime(remainingSeconds);
+      if (remainingSeconds <= 60) {
+        badge.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-700 font-mono font-extrabold text-xs sm:text-sm shadow-sm timer-danger';
+      } else if (remainingSeconds <= 300) {
+        badge.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 font-mono font-extrabold text-xs sm:text-sm shadow-sm';
+      } else {
+        badge.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono font-extrabold text-xs sm:text-sm shadow-sm';
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) { clearInterval(timerInterval); return; }
+        remainingSeconds--;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0; updateTimerUI(); clearInterval(timerInterval); gradeQuiz(true);
+        } else updateTimerUI();
+      }, 1000);
+    }
+
+    function normStr(s) {
+      return String(s || '')
+        .trim().toLowerCase()
+        .replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
+        .replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function isQuestionCorrect(q, ans) {
+      if (q.type === 'essay') return false;
+      if (!ans || !String(ans).trim()) return false;
+      if (q.type === 'mcq' || q.type === 'tf') {
+        return String(ans).trim().toUpperCase() === String(q.correct).trim().toUpperCase();
+      }
+      const userNorm = normStr(ans);
+      const validList = Array.isArray(q.accept) ? q.accept : [q.correct];
+      return validList.some(v => normStr(v) === userNorm);
+    }
+
+    function applyModeUI() {
+      const switchContainer = document.getElementById('modeSwitchContainer');
+      const btnPractice = document.getElementById('btnModePractice');
+      const btnExam = document.getElementById('btnModeExam');
+      const pill = document.getElementById('modeStatusPill');
+      const liveScoreBadge = document.getElementById('liveScoreBadge');
+
+      if (isLockedExamUrl) switchContainer.classList.add('hidden');
+      if (quizMode === 'exam') {
+        btnExam.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-white text-indigo-700 shadow-sm';
+        btnPractice.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-600 hover:text-slate-900';
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-xs font-bold text-indigo-800 border border-indigo-300';
+        pill.innerHTML = '<i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Chế độ: Kiểm tra thật';
+        if (!isSubmitted) liveScoreBadge.classList.add('hidden');
+      } else {
+        btnPractice.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-white text-blue-700 shadow-sm';
+        btnExam.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-600 hover:text-slate-900';
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-xs font-bold text-blue-700 border border-blue-400/30';
+        pill.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Chế độ: Luyện tập';
+        liveScoreBadge.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function setQuizMode(mode) {
+      if (isLockedExamUrl || quizMode === mode) return;
+      quizMode = mode;
+      applyModeUI(); renderQuiz(); updateStatsUI();
+      showToast(mode === 'exam'
+        ? 'Đã chuyển sang chế độ Kiểm tra thật (ẩn đáp án đến khi nộp bài).'
+        : 'Đã chuyển sang chế độ Luyện tập (xem pháo hoa / ✕✕✕ và lời giải ngay).');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = EXAM_SECTIONS.map((sec, secIdx) => {
+        let audioHtml = '';
+        if (sec.audioScript) {
+          const allDonePractice = quizMode === 'practice' && sec.questions.every(q => (q.type === 'fill' ? checkedQuestions[q.id] : Boolean(userAnswers[q.id])));
+          const showTranscript = isSubmitted || allDonePractice;
+          const cnt = audioPlayCounts[secIdx] || 0;
+          audioHtml = `
+            <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-sky-50 border border-indigo-200 rounded-2xl p-4 mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-11 h-11 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
+                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-extrabold text-indigo-900">${sec.audioTitle || 'File nghe tích hợp (Giọng chuẩn Anh-Anh)'}</div>
+                    <div class="text-xs text-indigo-700 flex items-center gap-2">
+                      <span>Nhấn "Phát file nghe" để làm bài (nghe 2 lần)</span>
+                      <span id="audio-count-${secIdx}" class="px-2 py-0.5 rounded-full bg-white text-indigo-700 font-bold border border-indigo-200">Đã nghe: ${cnt} lần</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <select id="audio-rate-${secIdx}" class="text-xs font-bold bg-white border border-indigo-200 rounded-xl px-2.5 py-2 text-indigo-800 outline-none">
+                    <option value="0.82">Chậm (0.82x)</option>
+                    <option value="0.92" selected>Chuẩn (0.92x)</option>
+                    <option value="1.0">Nhanh (1.0x)</option>
+                  </select>
+                  <button type="button" onclick="playListeningScript(${secIdx})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i> Phát file nghe
+                  </button>
+                  <button type="button" onclick="stopListeningScript()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition">
+                    Dừng
+                  </button>
+                </div>
+              </div>
+              ${showTranscript ? `<div class="mt-3 pt-3 border-t border-indigo-200 text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-indigo-800">Transcript (Nội dung bài nghe):</strong> ${sec.audioScript}</div>` : ''}
+            </div>
+          `;
+        }
+
+        let wordBankHtml = '';
+        if (sec.wordBank && sec.wordBank.length) {
+          wordBankHtml = `
+            <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-2">Từ/Cụm từ cho sẵn (Word Bank):</div>
+              <div class="flex flex-wrap gap-2">
+                ${sec.wordBank.map(w => `<span class="px-3 py-1 rounded-xl bg-white border border-amber-300 text-amber-950 font-bold text-xs sm:text-sm shadow-sm">${w}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        let passageHtml = '';
+        if (sec.passageHtml) {
+          passageHtml = `
+            <div class="passage-box bg-slate-50/90 border border-slate-200 rounded-2xl p-5 sm:p-6 mb-5 text-slate-800 text-[15px] sm:text-base leading-relaxed space-y-3">
+              ${sec.passageHtml}
+            </div>
+          `;
+        }
+
+        return `
+          <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 px-5 sm:px-6 py-3.5 text-white">
+              <h3 class="text-sm sm:text-base font-extrabold font-heading">${sec.title}</h3>
+              ${sec.subtitle ? `<p class="text-xs text-blue-100 mt-0.5">${sec.subtitle}</p>` : ''}
+            </div>
+            <div class="p-4 sm:p-6">
+              ${audioHtml}
+              ${wordBankHtml}
+              ${passageHtml}
+              <div class="space-y-4">
+                ${sec.questions.map(q => renderQuestionCard(q)).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderQuestionCard(q) {
+      const ans = userAnswers[q.id] || '';
+
+      if (q.type === 'essay') {
+        const safeVal = String(ans).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const wc = ans.trim() ? ans.trim().split(/\s+/).length : 0;
+        const showSample = isSubmitted || Boolean(checkedQuestions[q.id]);
+        return `
+          <article id="question-card-${q.id}" class="rounded-2xl p-4 sm:p-5 border-2 border-indigo-200 bg-indigo-50/30">
+            <div class="flex items-start gap-2.5 mb-3">
+              <span class="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-extrabold text-xs shrink-0 mt-0.5">Viết đoạn văn</span>
+              <div class="font-bold text-slate-900 text-sm sm:text-base leading-relaxed">${q.question}</div>
+            </div>
+            <textarea rows="4" oninput="handleTextInput('${q.id}', this.value); document.getElementById('wc-${q.id}').textContent = (this.value.trim()?this.value.trim().split(/\s+/).length:0) + ' từ';" placeholder="Viết đoạn văn 40–60 từ của em tại đây..." class="w-full p-3.5 rounded-xl border-2 border-slate-300 bg-white focus:border-indigo-500 outline-none text-sm sm:text-base">${safeVal}</textarea>
+            <div class="flex items-center justify-between mt-2">
+              <span id="wc-${q.id}" class="text-xs font-bold text-slate-500">${wc} từ</span>
+              ${!showSample && quizMode === 'practice' ? `<button type="button" onclick="checkedQuestions['${q.id}']=true; renderQuiz();" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Xem bài mẫu Ms. Tuyết</button>` : ''}
+            </div>
+            ${showSample ? `<div class="mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 space-y-1"><div class="font-extrabold text-emerald-800">✨ Bài mẫu tham khảo (Ms. Tuyết):</div><p class="italic">${q.sample}</p><p class="text-xs text-slate-600"><strong>Dịch nghĩa:</strong> ${q.translation}</p></div>` : ''}
+          </article>
+        `;
+      }
+
+      const isTextType = q.type === 'fill' || q.type === 'rewrite';
+      const showFeedback = isSubmitted || (quizMode === 'practice' && (isTextType ? Boolean(checkedQuestions[q.id]) : Boolean(ans)));
+      const correct = isQuestionCorrect(q, ans);
+
+      let cardBorder = 'border-slate-200 bg-white';
+      if (showFeedback) cardBorder = correct ? 'q-correct' : (ans ? 'q-wrong' : 'border-amber-300 bg-amber-50/40');
+      else if (ans) cardBorder = 'q-answered-exam';
+
+      let bodyHtml = '';
+      if (q.type === 'mcq' || q.type === 'tf') {
+        const entries = q.type === 'tf'
+          ? [['T', 'True (Đúng)'], ['F', 'False (Sai)']]
+          : Object.entries(q.options);
+
+        bodyHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${entries.map(([key, text]) => {
+              let optClass = 'option-card flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left w-full';
+              let badgeClass = 'w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+              if (showFeedback) {
+                if (key === q.correct) {
+                  optClass = 'option-card flex items-start gap-3 p-3 rounded-xl border-2 opt-correct text-left w-full';
+                  badgeClass = 'w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+                } else if (key === ans && ans !== q.correct) {
+                  optClass = 'option-card flex items-start gap-3 p-3 rounded-xl border-2 opt-wrong-selected text-left w-full';
+                  badgeClass = 'w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+                }
+              } else if (key === ans) {
+                optClass = 'option-card selected flex items-start gap-3 p-3 rounded-xl border-2 text-left w-full';
+                badgeClass = 'w-7 h-7 rounded-lg bg-blue-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+              }
+              return `
+                <button type="button" onclick="selectChoice('${q.id}', '${key}')" class="${optClass}">
+                  <span class="${badgeClass}">${key}</span>
+                  <span class="text-sm sm:text-[15px] leading-snug pt-0.5">${text}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const safeVal = String(ans).replace(/"/g, '&quot;');
+        const placeholder = q.placeholder || (q.type === 'rewrite' ? 'Nhập câu hoàn chỉnh tại đây...' : 'Nhập đáp án của em...');
+        const disabledAttr = (isSubmitted || (quizMode === 'practice' && checkedQuestions[q.id])) ? 'disabled' : '';
+        const inputBorder = showFeedback
+          ? (correct ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-500 bg-rose-50 text-rose-900')
+          : 'border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100';
+        bodyHtml = `
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="text-input-${q.id}" value="${safeVal}" ${disabledAttr}
+              oninput="handleTextInput('${q.id}', this.value)"
+              onkeydown="if(event.key==='Enter' && quizMode==='practice') { event.preventDefault(); checkTextAnswer('${q.id}'); }"
+              placeholder="${placeholder}"
+              class="flex-1 px-4 py-2.5 rounded-xl border-2 text-sm sm:text-base font-semibold outline-none transition ${inputBorder}">
+            ${quizMode === 'practice' && !showFeedback ? `
+              <button type="button" onclick="checkTextAnswer('${q.id}')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+                Kiểm tra
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      let feedbackHtml = '';
+      if (showFeedback) {
+        const answerDisplay = (q.type === 'mcq' && q.options && q.options[q.correct])
+          ? `${q.correct}. ${q.options[q.correct]}`
+          : (q.type === 'tf' ? (q.correct === 'T' ? 'True (Đúng)' : 'False (Sai)') : q.correct);
+        feedbackHtml = `
+          <div class="mt-3.5 rounded-2xl p-4 border ${correct ? 'bg-emerald-50/90 border-emerald-200' : 'bg-blue-50/90 border-blue-200'} space-y-1.5 text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold ${correct ? 'text-emerald-700' : (ans ? 'text-rose-700' : 'text-amber-700')}">
+                ${correct ? '🎉 Chính xác!' : (ans ? '✕ ✕ ✕ Chưa chính xác!' : '⚠️ Em chưa làm câu này')}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">
+                Đáp án đúng: ${answerDisplay}
+              </span>
+            </div>
+            ${q.translation ? `<p class="text-slate-700"><strong class="text-indigo-700">Dịch nghĩa / Phiên âm:</strong> ${q.translation}</p>` : ''}
+            <p class="text-slate-700"><strong class="text-blue-700">Giải thích chi tiết:</strong> ${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="question-card-${q.id}" class="rounded-2xl p-4 sm:p-5 border-2 transition-all ${cardBorder}">
+          <div class="flex items-start gap-2.5 mb-3">
+            <span class="px-2.5 py-1 rounded-xl bg-blue-600 text-white font-extrabold text-xs shrink-0 mt-0.5">Câu ${q.label || q.id}</span>
+            <div class="font-bold text-slate-900 text-sm sm:text-base leading-relaxed">${q.question}</div>
+          </div>
+          ${bodyHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function selectChoice(qId, key) {
+      if (isSubmitted) return;
+      if (quizMode === 'practice' && userAnswers[qId]) return;
+      userAnswers[qId] = key;
+      const q = ALL_QUESTIONS.find(item => String(item.id) === String(qId));
+      if (quizMode === 'practice' && q) {
+        if (isQuestionCorrect(q, key)) triggerCorrectCelebration();
+        else triggerWrongXXX();
+      }
+      renderQuiz(); updateStatsUI();
+    }
+
+    function handleTextInput(qId, val) {
+      if (isSubmitted) return;
+      userAnswers[qId] = val;
+      updateStatsUI();
+    }
+
+    function checkTextAnswer(qId) {
+      if (isSubmitted) return;
+      const inputEl = document.getElementById(`text-input-${qId}`);
+      const val = (inputEl ? inputEl.value : userAnswers[qId] || '').trim();
+      if (!val) {
+        showToast('Em hãy nhập đáp án trước khi bấm Kiểm tra nhé!');
+        if (inputEl) inputEl.focus();
+        return;
+      }
+      userAnswers[qId] = val;
+      checkedQuestions[qId] = true;
+      const q = ALL_QUESTIONS.find(item => String(item.id) === String(qId));
+      if (q && isQuestionCorrect(q, val)) triggerCorrectCelebration();
+      else triggerWrongXXX();
+      renderQuiz(); updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      const total = SCORED_QUESTIONS.length;
+      const answered = SCORED_QUESTIONS.filter(q => String(userAnswers[q.id] || '').trim() !== '').length;
+      const correct = SCORED_QUESTIONS.filter(q => isQuestionCorrect(q, userAnswers[q.id])).length;
+      const score10 = ((correct / total) * 10).toFixed(2);
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById('topProgressBar').style.width = `${pct}%`;
+      document.getElementById('answeredCounterBadge').innerHTML =
+        `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-blue-500"></i> Đã làm: ${answered}/${total} câu`;
+
+      const liveScoreBadge = document.getElementById('liveScoreBadge');
+      if (quizMode === 'practice' || isSubmitted) {
+        liveScoreBadge.classList.remove('hidden');
+        liveScoreBadge.innerHTML =
+          `<i data-lucide="award" class="w-3.5 h-3.5"></i> Điểm hiện tại: ${score10} / 10 (${correct}/${total} đúng)`;
+      }
+      lucide.createIcons();
+    }
+
+    function gradeQuiz(isAutoTimeUp = false) {
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      stopListeningScript();
+
+      const total = SCORED_QUESTIONS.length;
+      const answered = SCORED_QUESTIONS.filter(q => String(userAnswers[q.id] || '').trim() !== '').length;
+      const correct = SCORED_QUESTIONS.filter(q => isQuestionCorrect(q, userAnswers[q.id])).length;
+      const percent = Math.round((correct / total) * 100);
+      const score10 = ((correct / total) * 10).toFixed(1);
+      const timeUsedSec = TOTAL_TIME_SECONDS - remainingSeconds;
+
+      renderQuiz(); updateStatsUI();
+
+      const studentName = document.getElementById('studentNameInput').value.trim();
+      document.getElementById('modalStudentName').textContent = studentName ? `Học sinh: ${studentName}` : 'Học sinh Tiếng Anh Ms. Tuyết';
+      document.getElementById('modalScore10').textContent = `${score10} / 10`;
+      document.getElementById('modalPercent').textContent = `${percent}% chính xác`;
+      document.getElementById('modalAnsweredCount').textContent = `${answered}/${total}`;
+      document.getElementById('modalCorrectCount').textContent = `${correct}/${total}`;
+      document.getElementById('modalTimeUsed').textContent = formatTime(timeUsedSec);
+
+      const timeUpNotice = document.getElementById('modalTimeUpNotice');
+      if (isAutoTimeUp) timeUpNotice.classList.remove('hidden');
+      else timeUpNotice.classList.add('hidden');
+
+      let comment = '';
+      if (percent >= 85) {
+        comment = 'Xuất sắc lắm em ơi! Kiến thức rất vững vàng, xứng đáng điểm 9+. Tiếp tục giữ vững phong độ cùng Ms. Tuyết nhé!';
+        triggerCorrectCelebration();
+      } else if (percent >= 65) {
+        comment = 'Kết quả khá tốt! Em hãy bấm "Xem đáp án chi tiết" để xem lại Transcript bài nghe và những câu bị đánh dấu ✕ ✕ ✕ nhé!';
+      } else {
+        comment = 'Cố lên em nhé! Hãy nghe lại file nghe kèm Transcript, đọc kỹ Giải thích chi tiết từng câu rồi làm lại một lần nữa để đạt điểm cao hơn!';
+      }
+      document.getElementById('modalFeedbackMsg').textContent = comment;
+
+      const modal = document.getElementById('resultModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function reviewDetailedAnswers() {
+      const modal = document.getElementById('resultModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      const firstId = ALL_QUESTIONS[0]?.id;
+      const el = document.getElementById(`question-card-${firstId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetQuiz() {
+      isSubmitted = false; userAnswers = {}; checkedQuestions = {};
+      remainingSeconds = TOTAL_TIME_SECONDS;
+      stopListeningScript();
+      const modal = document.getElementById('resultModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      applyModeUI(); renderQuiz(); updateStatsUI(); startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Đã làm mới bài thi và đặt lại đồng hồ!');
+    }
+
+    function setHighlightColor(color) {
+      currentHighlightColor = color;
+      ['yellow', 'green', 'pink', 'blue'].forEach(c => {
+        const btn = document.getElementById(`hl-color-${c}`);
+        if (!btn) return;
+        if (c === color) {
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+          btn.classList.remove('border', 'border-transparent');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+          btn.classList.add('border', 'border-transparent');
+        }
+      });
+    }
+
+    function applyHighlightToSelection() {
+      const sel = window.getSelection();
+      let range = null;
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed && sel.toString().trim()) {
+        range = sel.getRangeAt(0);
+      } else if (savedSelectionRange && !savedSelectionRange.collapsed) {
+        range = savedSelectionRange;
+      }
+      if (!range) {
+        showToast('Hãy bôi đen đoạn văn bản cần đánh dấu trước nhé!');
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = `hl-${currentHighlightColor}`;
+      try {
+        range.surroundContents(span);
+      } catch (e) {
+        const frag = range.extractContents();
+        span.appendChild(frag);
+        range.insertNode(span);
+      }
+      if (sel) sel.removeAllRanges();
+      savedSelectionRange = null;
+    }
+
+    function clearHighlights() {
+      const highlightedElements = document.querySelectorAll('.hl-yellow, .hl-green, .hl-pink, .hl-blue');
+      if (highlightedElements.length === 0) {
+        showToast('Không có phần văn bản nào được highlight.');
+        return;
+      }
+      highlightedElements.forEach(el => {
+        const parent = el.parentNode;
+        while (el.firstChild) parent.insertBefore(el.firstChild, el);
+        parent.removeChild(el);
+        parent.normalize();
+      });
+      showToast('Đã xóa sạch tất cả màu highlight!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotice');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.innerText = msg;
+      toast.classList.remove('hidden'); toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden'); toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyModeUI(); renderQuiz(); updateStatsUI(); startTimer(); lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
